@@ -1,0 +1,68 @@
+[
+  {
+    "image": "768331eac5ac7f8542a9a0ac",
+    "prediction": "a a <unk> <unk>",
+    "references": [
+      "a woman wearing a white helmeted looking up as she is calming a huge rock wall",
+      "A woman is climbing up a steep mountain over water .",
+      "People mountain climbing .",
+      "People rock crawl up a steep obstacle .",
+      "These helmeted people are rock climbing outdoors ."
+    ]
+  },
+  {
+    "image": "73a7a959deb52e10f309b37e",
+    "prediction": "a a <unk> <unk> <unk>",
+    "references": [
+      "A little boy takes a picture at the park .",
+      "A young boy is looking through binoculars at a playground .",
+      "A young boy wearing a blue and red hat is using a camera near a swing set .",
+      "Little boy takes photos outside .",
+      "The little boy is taking a picture with the camera ."
+    ]
+  },
+  {
+    "image": "5ede7ded77f2fd42d75c26bf",
+    "prediction": "a <unk> <unk> <unk>",
+    "references": [
+      "During a game of rugby , a man tackles another .",
+      "Men play football .",
+      "The guys are playing a sport .",
+      "The man with the soccor ball is being hit by another man .",
+      "Three men play ball in a field ."
+    ]
+  },
+  {
+    "image": "67d16bfaf2dd3e4b8040edf9",
+    "prediction": "a <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk>",
+    "references": [
+      "A boy is jumping on a bed .",
+      "A boy jumped up from the green bed .",
+      "A boy jumps from one bed to another .",
+      "A small child is jumping on a bed .",
+      "The boy in blue shorts is bouncing on the bed ."
+    ]
+  },
+  {
+    "image": "decd4a6baf6379bacfd6d7bf",
+    "prediction": "a <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk>",
+    "references": [
+      "A group of people stand together and look at the camera .",
+      "A man , a woman , a girl , and a younger girl look puzzled and concerned .",
+      "A man , woman and one girl face the camera , while one girl faces away .",
+      "Oriental man , and two women facing camera and young child with back to camera .",
+      "Three people looking concerned facing us , a girl in a backback facing away ."
+    ]
+  },
+  {
+    "image": "f4cdf59e21d6c489377eef1e",
+    "prediction": "a a <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk>",
+    "references": [
+      "Two elderly people walk down a city sidewalk by words written in chalk .",
+      "Two men walk along a busy city street with words printed on the sidewalk .",
+      "Two men walk through a city with words on the street .",
+      "Two older men in business attire are walking in a city , text graffiti is visible on the sidewalk .",
+      "Two people walk down a city street that has writing on it ."
+    ]
+  }
+]
