@@ -1,0 +1,102 @@
+\documentclass[conference,a4paper,10pt]{IEEEtran}
+\usepackage{graphicx,tabularx,booktabs,capt-of,xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\raggedbottom
+\hypersetup{pdfauthor={Asad Sattar},pdftitle={C2 Abstractive Summarisation of BBC News Articles}}
+\begin{document}
+\title{C2 | Abstractive Summarisation of BBC News Articles}
+\author{\IEEEauthorblockN{Asad Sattar \quad SAP ID 70177634 \quad Section A}
+\IEEEauthorblockA{The University of Lahore, Department of Intelligent Systems\\
+AI-101 Introduction to Artificial Intelligence \quad Dr.\ Muhammad Awais\\
+GitHub repository URL pending}}
+\maketitle
+
+
+\section{Introduction}
+
+This partial experiment evaluates a first-sentence baseline on XSum. Lead-1 reached 11.53 ROUGE-L on 1,000 held-out articles.
+
+\section{Problem Statement}
+
+Generate a single English sentence summarising an article. The baseline copies an article's first sentence. Overlap is measured by average ROUGE F1.
+
+\section{Dataset Used}
+
+XSum pairs BBC news articles with one-sentence summaries. Records came from the official test partition through the Hugging Face dataset viewer.
+
+\section{Dataset Statistics}
+
+\begin{center}
+\begingroup\small\setlength{\tabcolsep}{2.2pt}
+\captionof{table}{Dataset statistics}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{.40\columnwidth}X}
+\toprule
+Property & Value \\
+\midrule
+Evaluated test articles & 1,000 \\
+Unique article IDs & 1,000 \\
+Sampling blocks & 10 x 100 \\
+Generated tokens, mean & 20.91 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{center}
+
+\begin{center}
+\includegraphics[width=\columnwidth,height=36mm,keepaspectratio]{figure-1.png}
+\captionof{figure}{Mean test-set ROUGE F1 for first-sentence extraction.}
+\end{center}
+
+\section{Methodology}
+
+Selected ten distinct groups of 100 contiguous articles with seed 42. Extracted the first sentence at terminal punctuation or a line break. Computed ROUGE F1 from lowercase alphanumeric tokens, without stemming. ROUGE-L uses longest common subsequence.
+
+\begin{center}
+\begingroup\small\setlength{\tabcolsep}{2.2pt}
+\captionof{table}{Model settings}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{.24\columnwidth}XX}
+\toprule
+Model & Search or design & Selected \\
+\midrule
+Lead-1 & First sentence boundary & Punctuation or newline \\
+Evaluation & Stemmer & None \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{center}
+
+\section{Results and Analysis}
+
+\begin{center}
+\begingroup\small\setlength{\tabcolsep}{2.2pt}
+\captionof{table}{Test-set results}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}Xcccc}
+\toprule
+Model & R-1 & R-2 & R-L & Tokens \\
+\midrule
+Lead-1 & 15.47 & 1.57 & 11.53 & 20.91 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{center}
+
+Lead-1 had much lower bigram than unigram overlap. For example, one opening sentence refers to a revised estimate without naming the estimated number of fighters, while the reference gives both the number and the location. A first sentence may supply a detail while depending on context given elsewhere.
+
+Only the extractive baseline was evaluated in this run. The neural comparisons, training-set statistics and factuality audit are pending. The block sample and non-stemmed scorer differ from the full notebook protocol.
+
+\section{Conclusion}
+
+On this XSum sample, first-sentence extraction had limited overlap with the reference. The GRU and T5 comparisons are required to assess whether an abstractive approach improves the baseline.
+
+\section*{AI Use Disclosure}
+
+OpenAI Codex generated the experiment code, ran the experiments locally, and drafted this report from the saved outputs.
+
+\section*{References}
+
+[1] Narayan, Cohen and Lapata, Don't Give Me the Details, Just the Summary! EMNLP 2018.\par
+
+[2] XSum dataset card, \url{https://huggingface.co/datasets/EdinburghNLP/xsum}\par
+
+\end{document}
