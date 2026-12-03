@@ -1,0 +1,72 @@
+[
+  {
+    "source": "Ha Mim",
+    "reference": "ح م",
+    "GRU greedy": "اور <unk> <unk>",
+    "GRU beam 4": "اور <unk> <unk>",
+    "MarianMT": "حٰم"
+  },
+  {
+    "source": "I know.",
+    "reference": "ہم نظام کھو رہے ہیں.",
+    "GRU greedy": "اور اور <unk> <unk>",
+    "GRU beam 4": "اور <unk> <unk>",
+    "MarianMT": "مجھے معلوم ہے."
+  },
+  {
+    "source": "And the earth – how it has been spread out?",
+    "reference": "اور زمین کی طرف نہیں دیکھتے کہ کیسے بچھائی گئی ہے۔",
+    "GRU greedy": "اور اور اور <unk> <unk>",
+    "GRU beam 4": "اور اور <unk> <unk>",
+    "MarianMT": "اور زمین کو، کیسے بچھائی گئی،"
+  },
+  {
+    "source": "He said: \"O my Lord! How shall I have a son, when my wife is barren and I have grown quite decrepit from old age?\"",
+    "reference": "زکریا نے (از راہ تعجب) کہا اے میرے پروردگار! میرے ہاں لڑکا کیسے ہوگا؟ جبکہ میری بیوی بانجھ ہے اور میں بڑھاپے کی انتہا کو پہنچا ہوا ہوں۔",
+    "GRU greedy": "اور اور اور <unk> <unk>",
+    "GRU beam 4": "اور اور <unk> <unk>",
+    "MarianMT": "زکریا نے عرض کی پروردگار میرے فرزند کس طرح ہوگا جب کہ میری بیوی بانجھ ہے اور میں بھی بڑھاپے کی آخری حد کو پہنچ گیا ہوں"
+  },
+  {
+    "source": "paper size",
+    "reference": "paper size",
+    "GRU greedy": "اور اور <unk> <unk>",
+    "GRU beam 4": "اور <unk> <unk>",
+    "MarianMT": "کاغذ کا سائز"
+  },
+  {
+    "source": "And pray: \"O my Lord, let my entry be with honour, and let my exit be with honour, and grant me power from You which would help (sustain) me.\"",
+    "reference": "اور دعا کرو کہ پروردگار، مجھ کو جہاں بھی تو لے جا سچائی کے ساتھ لے جا اور جہاں سے بھی نکال سچائی کے ساتھ نکال اور اپنی طرف سے ایک اقتدار کو میرا مددگار بنا دے",
+    "GRU greedy": "اور اور اور <unk> <unk>",
+    "GRU beam 4": "اور اور <unk> <unk>",
+    "MarianMT": "اور دعا کیا کریں کہ اے میرے پروردگار مجھے جہاں لے جا اچھی طرح لے جا اور جہاں سے نکال اچھی طرح نکال اور میرے لئے اپنے پاس سے غلبہ اور امداد مقرر فرما دے"
+  },
+  {
+    "source": "Sibtain Naqvi, a writer and social commentator, attempts to define the term further: This is a deliberate massacre of a particular community ..",
+    "reference": "مصنف سبطین نقوی نے مزید اضافہ کرتے ہوئے کہا کہ:",
+    "GRU greedy": "اور اور اور <unk> <unk>",
+    "GRU beam 4": "اور <unk> <unk>",
+    "MarianMT": "مصنف وِن‌مین نے مزید بیان کرنے کی کوشش کی کہ یہ مزید بیان کرنے کی کوشش کرتا ہے: یہ ایک مخصوص برادری کے قتل کا نتیجہ ہے۔"
+  },
+  {
+    "source": "- I'm... here.",
+    "reference": "ہاں میں یہاں ہوں",
+    "GRU greedy": "اور اور <unk> <unk>",
+    "GRU beam 4": "اور <unk> <unk>",
+    "MarianMT": "- میں یہاں ہوں."
+  },
+  {
+    "source": "And have placed therein firm and tall mountains and given you to drink of water fresh",
+    "reference": "ہم نے اس پر بلند و مضبوط پہاڑ رکھ دئیے اور ہم نے تمہیں (شیریں چشموں کے ذریعے) میٹھا پانی پلایا،",
+    "GRU greedy": "اور اور اور اور <unk> <unk>",
+    "GRU beam 4": "اور اور <unk> <unk>",
+    "MarianMT": "اور ہم نے اس میں بلند و بالا پہاڑ بنائے اور تمہیں خوشگوار (اور میٹھے) پانی سے سیراب کیا۔"
+  },
+  {
+    "source": "“And you will not be compensated except for your deeds.”",
+    "reference": "اور تمہیں (کوئی) بدلہ نہیں دیا جائے گا مگر صرف اسی کا جو تم کیا کرتے تھے،",
+    "GRU greedy": "اور اور اور <unk> <unk>",
+    "GRU beam 4": "اور <unk> <unk>",
+    "MarianMT": "اور تمہیں وہی بدلہ دیا جائے گا جو تم کیا کرتے تھے"
+  }
+]
