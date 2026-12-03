@@ -1,10 +1,14 @@
 Pillow
+accelerate
 datasets
+huggingface-hub
 ipykernel
+kagglehub
 lightgbm
 matplotlib
 nbclient
 nbformat
+nltk
 numpy
 openpyxl
 pandas
@@ -16,4 +20,4 @@ scikit-learn
 sentencepiece
 torch
 torchvision
-transformers
+transformers<5
