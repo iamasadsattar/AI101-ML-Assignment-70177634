@@ -1,0 +1,38 @@
+{
+  "evaluation": "Lead-1 baseline on sampled official XSum test rows; lowercase English alphanumeric tokenizer, no stemming",
+  "sampling": "Seed 42, 10 disjoint 100-row blocks uniformly sampled from the complete test split",
+  "samples": 1000,
+  "scores": {
+    "ROUGE1": 15.465197029582537,
+    "ROUGE2": 1.5743477099182457,
+    "ROUGEL": 11.526837982831099,
+    "mean_length": 20.911
+  },
+  "examples": [
+    {
+      "article_excerpt": "A spokesman said the new estimate was based on a review of intelligence reports from May to August.\nIS has seized vast swathes of Iraq and beheaded several hostages in recent months, leading to US airstrikes.\nUS Secretary of State John Kerry is visiting Turkey, seeking more support for action against IS.\nUS officials say retired Gen John Allen will",
+      "Lead-1": "A spokesman said the new estimate was based on a review of intelligence reports from May to August.",
+      "reference": "The CIA says the Islamic State (IS) militant group may have up to 31,000 fighters in Iraq and Syria - three times as many as previously feared."
+    },
+    {
+      "article_excerpt": "Cardiff University's School of Pharmacy and Pharmaceuticals plans to add medicinal salmonella-killing herbs to the fermented honey drink.\nThe tipple is based on a 16th century Welsh drink called metheglin.\n\"You can see this would sell very well to students,\" Prof Les Baillie said.\n\"Perhaps you could protect them from the kebab and the morning after",
+      "Lead-1": "Cardiff University's School of Pharmacy and Pharmaceuticals plans to add medicinal salmonella-killing herbs to the fermented honey drink.",
+      "reference": "Scientists are working on a Welsh \"super mead\" which could protect drinkers from the scourge of food poisoning at the late-night takeaway."
+    },
+    {
+      "article_excerpt": "Stormont officials have refused to give any details citing confidentiality.\nHomeowners will not face bills until at least March 2017, after MLAs ruled to defer charges.\nInstead, the executive pays the cost of Â£280m a year to NI Water. Further legislation is expected to extend the policy.\nHowever, the decision could mean that the authorities are no",
+      "Lead-1": "Stormont officials have refused to give any details citing confidentiality.",
+      "reference": "The European Commission has asked questions about the Northern Ireland Executive's decision not to charge homeowners for water."
+    },
+    {
+      "article_excerpt": "Company Sgt Maj Nelson Carter, 29, was awarded a posthumous Victoria Cross for his bravery in the Battle of the Boar's Head, in which he died on 30 June 1916.\nA memorial paving stone was unveiled in Eastbourne Pavilion Gardens and at the war memorial in Hailsham High Street.\nHe was educated in Hailsham but lived most of his life in Eastbourne.\nHe w",
+      "Lead-1": "Company Sgt Maj Nelson Carter, 29, was awarded a posthumous Victoria Cross for his bravery in the Battle of the Boar's Head, in which he died on 30 June 1916.",
+      "reference": "A World War One soldier has been commemorated with the unveiling of two permanent memorials in the East Sussex towns where he lived and was educated."
+    },
+    {
+      "article_excerpt": "Prof Simon Wessely, said he was \"genuinely surprised and incredibly honoured\" by the award.\nHe now heads the department of psychological medicine at the Institute of Psychiatry, King's College, London.\nHe became interested in \"medically unexplained symptoms and syndromes\" early in his career, and studied chronic fatigue syndrome (CFS) - or ME.\nIn 1",
+      "Lead-1": "Prof Simon Wessely, said he was \"genuinely surprised and incredibly honoured\" by the award.",
+      "reference": "A leading researcher into the mental health of military personnel has been knighted in the New Year's Honours."
+    }
+  ]
+}
