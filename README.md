@@ -1,10 +1,29 @@
 # AI-101 Machine Learning on Three Data Modalities
 
-Asad Sattar · SAP ID 70177634 · Section A
-The University of Lahore · AI-101 · Fall 2026
+**Asad Sattar · SAP ID 70177634 · Section A**
 
-Provisional graded tasks are A1, B1 and C1. The remaining tasks are for bonus consideration. See each notebook for the dataset, method, run settings and measured results.
+The provisional graded tasks are A1, B1 and C1. The six remaining tasks are for bonus consideration.
 
-The task folders contain notebooks, data acquisition instructions, figures, and report sources when available. The reports use A4, 10-point IEEE conference formatting. Experiment data and model weights are retrieved at run time.
+| Task | Notebook | Local execution | Report |
+|---|---|---|---|
+| A1 | [A1_notebook.ipynb](A1/A1_notebook.ipynb) | Executed | [PDF](A1/report/70177634_A1_Report.pdf) |
+| A2 | [A2_notebook.ipynb](A2/A2_notebook.ipynb) | Executed | [PDF](A2/report/70177634_A2_Report.pdf) |
+| A3 | [A3_notebook.ipynb](A3/A3_notebook.ipynb) | Executed | [PDF](A3/report/70177634_A3_Report.pdf) |
+| B1 | [B1_notebook.ipynb](B1/B1_notebook.ipynb) | Pending or alternate run | Pending |
+| B2 | [B2_notebook.ipynb](B2/B2_notebook.ipynb) | Executed | Pending |
+| B3 | [B3_notebook.ipynb](B3/B3_notebook.ipynb) | Pending or alternate run | Pending |
+| C1 | [C1_notebook.ipynb](C1/C1_notebook.ipynb) | Pending or alternate run | Pending |
+| C2 | [C2_Lead1_executed.ipynb](C2/C2_Lead1_executed.ipynb), [C2_notebook.ipynb](C2/C2_notebook.ipynb) | Pending or alternate run | [PDF](C2/report/70177634_C2_Report.pdf) |
+| C3 | [C3_notebook.ipynb](C3/C3_notebook.ipynb) | Pending or alternate run | Pending |
 
-See [AI_DISCLOSURE.md](AI_DISCLOSURE.md) for a record of the assistance used.
+Read each report and notebook for the precise experiment scope. A local CPU pilot does not establish results for a larger Colab run.
+
+## Reproducing the experiments
+
+Use Python 3.11. Install the task dependencies listed in the notebook or use the repository requirements file. See each task’s data README. In Google Colab, choose a GPU runtime for Pool C and apply the documented full-run configuration.
+
+For Overleaf, import the files from a single task’s report/source directory. Set main.tex as the main document and select XeLaTeX.
+
+The GitHub URL remains pending until this repository is pushed to an authorized remote.
+
+See [AI_DISCLOSURE.md](AI_DISCLOSURE.md).
