@@ -1,0 +1,118 @@
+{
+  "title": "Breast Cancer Diagnosis from Cell-Nucleus Measurements",
+  "introduction": "Classifying fine-needle aspirates is a screening task in which a missed malignancy matters. Logistic regression had the highest mean training-fold ROC-AUC and reached a held-out ROC-AUC of 0.996.",
+  "problem": "Given 30 numerical measurements, predict malignant (1) or benign (0). Evaluate ROC-AUC, malignant recall and F1, along with precision and accuracy.",
+  "dataset": "UCI Wisconsin Diagnostic Breast Cancer (CC BY 4.0) contains nuclear measurements extracted from digitized fine-needle aspirate images. Ten nuclear properties are summarized by mean, standard error and worst observed value. The scikit-learn copy required no imputation or row removal.",
+  "statistics": [
+    [
+      "Rows",
+      "569"
+    ],
+    [
+      "Numerical inputs",
+      "30"
+    ],
+    [
+      "Benign / malignant",
+      "357 / 212"
+    ],
+    [
+      "Missing input values",
+      "0"
+    ],
+    [
+      "Training / test",
+      "455 / 114"
+    ]
+  ],
+  "methodology": "Stratified 80/20 split with seed 42. Fit scaling inside the logistic and SVM pipelines and tuned by five-fold stratified training CV. Ranked candidates by mean CV ROC-AUC. Chose cutoff 0.207 from out-of-fold training probabilities, maximizing precision at a design recall of at least 0.98. Pruned features with training |r| at least 0.95 against an earlier retained feature.",
+  "settings": [
+    [
+      "Logistic",
+      "C 0.01, 0.1, 1, 10",
+      "C 1"
+    ],
+    [
+      "RBF SVM",
+      "C 0.1, 1, 10; gamma scale, 0.01, 0.1",
+      "C 10; gamma 0.01"
+    ],
+    [
+      "Forest",
+      "120, 240 trees; depth 5, 10, unlimited",
+      "240 trees; depth 5"
+    ]
+  ],
+  "results_headers": [
+    "Model",
+    "Acc.",
+    "Prec.",
+    "Recall",
+    "F1",
+    "AUC",
+    "CV AUC"
+  ],
+  "results": [
+    [
+      "Logistic regression",
+      "0.965",
+      "0.975",
+      "0.929",
+      "0.951",
+      "0.996",
+      "0.996 ± 0.005"
+    ],
+    [
+      "RBF SVM",
+      "0.982",
+      "1.000",
+      "0.952",
+      "0.976",
+      "0.996",
+      "0.995 ± 0.005"
+    ],
+    [
+      "Random forest",
+      "0.965",
+      "1.000",
+      "0.905",
+      "0.950",
+      "0.995",
+      "0.989 ± 0.007"
+    ],
+    [
+      "Selected threshold",
+      "0.965",
+      "0.932",
+      "0.976",
+      "0.953",
+      "0.996",
+      "–"
+    ],
+    [
+      "Pruned |r| >= 0.95",
+      "0.965",
+      "0.975",
+      "0.929",
+      "0.951",
+      "0.995",
+      "–"
+    ]
+  ],
+  "analysis": "A majority-only model has 63.2% accuracy despite zero malignant recall. Lowering the cutoff changed false negatives from 3 to 1 and false positives from 1 to 3. The model met 0.95 recall (0.976), with precision changing from 0.975 to 0.932. Training mean radius vs. mean perimeter had r=0.998. Pruning to 24 features changed default-threshold AUC from 0.996 to 0.995. Held-out permutation importance ranked worst symmetry, worst texture, worst concavity highest. Correlation makes individual importance rankings unstable. The RBF SVM had the highest default-cutoff test F1 (0.976), while the CV-selected logistic model with a tuned cutoff recovered the most malignancies.",
+  "conclusion": "Logistic regression led the training comparison. On the holdout, the selected screening cutoff yielded 97.6% recall and 93.2% precision. An independent cohort is needed to validate this operating point.",
+  "references": [
+    "W. Wolberg, O. Mangasarian, N. Street and W. Street, Breast Cancer Wisconsin (Diagnostic), UCI, 1993. https://doi.org/10.24432/C5DW2B",
+    "F. Pedregosa et al., Scikit-learn: Machine Learning in Python, JMLR 12, 2825-2830, 2011. https://www.jmlr.org/papers/v12/pedregosa11a.html"
+  ],
+  "figures": [
+    {
+      "path": "figures/eda.png",
+      "caption": "Training label counts and nuclear-feature correlations."
+    },
+    {
+      "path": "figures/results.png",
+      "caption": "Test ROC curves and the selected model’s confusion matrices."
+    }
+  ]
+}
