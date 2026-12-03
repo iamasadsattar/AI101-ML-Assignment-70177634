@@ -1,0 +1,117 @@
+{
+  "title": "Predicting Concrete Compressive Strength",
+  "introduction": "Concrete tests can require weeks of curing. The CV-selected Random forest (engineered) achieved a holdout RMSE of 4.57 MPa.",
+  "problem": "Predict compressive strength in MPa from mix composition and age. Compare MAE, RMSE and R-squared.",
+  "dataset": "The UCI Concrete Compressive Strength dataset (CC BY 4.0) records laboratory concrete mix tests. Seven ingredient inputs measure mass per volume and age is in days. Water/cement ratio and log(age) were added as deterministic alternative inputs.",
+  "statistics": [
+    [
+      "Rows",
+      "1030"
+    ],
+    [
+      "Inputs / engineered",
+      "8 / 2"
+    ],
+    [
+      "Missing inputs",
+      "0"
+    ],
+    [
+      "Strength range",
+      "2.33–82.60 MPa"
+    ],
+    [
+      "Training / test",
+      "823 / 207"
+    ],
+    [
+      "Repeated predictor vectors",
+      "38"
+    ]
+  ],
+  "methodology": "Seed 42 grouped approximately 80/20 split, keeping identical predictor rows together, and five-fold grouped tuning. Selected by training CV RMSE. Scalers, polynomial feature construction and Ridge ran inside CV pipelines. Each model was fit with raw and engineered inputs.",
+  "settings": [
+    [
+      "Linear",
+      "Fixed",
+      "OLS"
+    ],
+    [
+      "Poly Ridge",
+      "Degrees 2, 3; alpha 0.5, 5, 50",
+      "Raw: degree 3; alpha 0.5; enriched: degree 3; alpha 5"
+    ],
+    [
+      "Forest",
+      "100/200 trees; depth 8, 16, unlimited",
+      "Raw: 200 trees; depth None; enriched: 200 trees; depth 16"
+    ]
+  ],
+  "results_headers": [
+    "Model",
+    "MAE",
+    "RMSE",
+    "R²",
+    "CV RMSE"
+  ],
+  "results": [
+    [
+      "Linear raw",
+      "8.424",
+      "10.534",
+      "0.516",
+      "10.44 ± 0.59"
+    ],
+    [
+      "Linear + features",
+      "5.347",
+      "6.771",
+      "0.800",
+      "7.05 ± 0.28"
+    ],
+    [
+      "Polynomial Ridge raw",
+      "4.739",
+      "6.063",
+      "0.840",
+      "6.29 ± 0.34"
+    ],
+    [
+      "Polynomial Ridge + features",
+      "3.517",
+      "4.515",
+      "0.911",
+      "5.40 ± 0.24"
+    ],
+    [
+      "Random forest raw",
+      "3.208",
+      "4.350",
+      "0.918",
+      "5.35 ± 0.33"
+    ],
+    [
+      "Random forest + features",
+      "3.416",
+      "4.569",
+      "0.909",
+      "5.05 ± 0.25"
+    ]
+  ],
+  "analysis": "Linear regression assumes an additive linear conditional mean, which misses diminishing age gains and mix interactions. Raw to enriched test RMSE (MPa): Linear 10.53 to 6.77; Polynomial Ridge 6.06 to 4.51; Random forest 4.35 to 4.57. Log age linearizes part of the curing response, whereas tree split order is invariant to a monotone log transform of age and the water/cement ratio exposes that ratio directly to the model. The highest mean absolute error by age band was 1–7 days (3.76 MPa, n=52). The most influential raw predictors by held-out permutation were Cement, Age, Slag. These describe model reliance and do not establish causal effects. Age was right-skewed (training mean 45.24 days, median 28). The raw forest had the lowest holdout RMSE (4.35 MPa), while the engineered forest was selected by training CV.",
+  "conclusion": "The CV-selected Random forest (engineered) reached 4.57 MPa test RMSE. Future tests should hold out entire mix designs or independent laboratory batches.",
+  "references": [
+    "I. Yeh, Concrete Compressive Strength, UCI, 1998. https://doi.org/10.24432/C5PK67",
+    "F. Pedregosa et al., Scikit-learn: Machine Learning in Python, JMLR 12, 2825-2830, 2011. https://www.jmlr.org/papers/v12/pedregosa11a.html"
+  ],
+  "figures": [
+    {
+      "path": "figures/eda.png",
+      "caption": "Training age and strength relationships."
+    },
+    {
+      "path": "figures/results.png",
+      "caption": "Selected model holdout predictions and residuals."
+    }
+  ]
+}
