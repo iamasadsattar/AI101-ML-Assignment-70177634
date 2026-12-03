@@ -1,41 +1,54 @@
 {
   "title": "Abstractive Summarisation of BBC News Articles",
-  "introduction": "This partial experiment evaluates a first-sentence baseline on XSum. Lead-1 reached 11.53 ROUGE-L on 1,000 held-out articles.",
-  "problem": "Generate a single English sentence summarising an article. The baseline copies an article's first sentence. Overlap is measured by average ROUGE F1.",
-  "dataset": "XSum pairs BBC news articles with one-sentence summaries. Records came from the official test partition through the Hugging Face dataset viewer.",
+  "introduction": "Single-sentence BBC summaries provide a test of abstractive generation. The evaluated Lead-1 and attention GRU achieved ROUGE-L scores of 12.73 and 0.00, respectively.",
+  "problem": "Map each BBC article to a single generated summary. Measure mean stemmed ROUGE F1 on the same held-out examples and compare generated lengths.",
+  "dataset": "XSum pairs BBC news articles with professionally written one-sentence summaries. Each subset was sampled only from its official partition using seed 42.",
   "statistics": [
     [
-      "Evaluated test articles",
-      "1,000"
+      "Train / validation / test",
+      "500 / 80 / 80"
     ],
     [
-      "Unique article IDs",
-      "1,000"
+      "Article tokens mean / median / p95",
+      "443 / 355 / 1070"
     ],
     [
-      "Sampling blocks",
-      "10 x 100"
+      "Summary tokens mean / median / p95",
+      "23 / 23 / 33"
     ],
     [
-      "Generated tokens, mean",
-      "20.91"
+      "Mean article/reference compression",
+      "20.1"
+    ],
+    [
+      "Novel reference bigrams",
+      "83.8%"
+    ],
+    [
+      "Articles above the nominal 400-token limit",
+      "44.2%"
     ]
   ],
-  "methodology": "Selected ten distinct groups of 100 contiguous articles with seed 42. Extracted the first sentence at terminal punctuation or a line break. Computed ROUGE F1 from lowercase alphanumeric tokens, without stemming. ROUGE-L uses longest common subsequence.",
+  "methodology": "Compared Lead-1 with a teacher-forced attention GRU using train-only vocabularies and validation-loss selection. The recurrent source cap was 128 tokens, and training took 17.3 s on cpu. Fine-tuned T5-small for two epochs on 40 articles in 37.5 s. Used beam-4 and disallowed repeated trigrams.",
   "settings": [
     [
-      "Lead-1",
-      "First sentence boundary",
-      "Punctuation or newline"
+      "Attention GRU",
+      "Embed / hidden / batch",
+      "40 / 48 / 24"
     ],
     [
-      "Evaluation",
-      "Stemmer",
-      "None"
+      "Recurrent training",
+      "AdamW / max epochs / selected epoch",
+      "0.001 / 3 / 3"
+    ],
+    [
+      "T5-small",
+      "Epochs / source / target cap",
+      "2 / 128 / 24"
     ]
   ],
   "results_headers": [
-    "Model",
+    "System",
     "R-1",
     "R-2",
     "R-L",
@@ -44,23 +57,42 @@
   "results": [
     [
       "Lead-1",
-      "15.47",
-      "1.57",
-      "11.53",
-      "20.91"
+      "16.96",
+      "1.73",
+      "12.73",
+      "23.18"
+    ],
+    [
+      "Attention GRU",
+      "0.00",
+      "0.00",
+      "0.00",
+      "1.00"
+    ],
+    [
+      "Fine-tuned T5-small",
+      "17.30",
+      "2.21",
+      "13.44",
+      "18.66"
     ]
   ],
-  "analysis": "Lead-1 had much lower bigram than unigram overlap. For example, one opening sentence refers to a revised estimate without naming the estimated number of fighters, while the reference gives both the number and the location. A first sentence may supply a detail while depending on context given elsewhere.",
-  "conclusion": "On this XSum sample, first-sentence extraction had limited overlap with the reference. The GRU and T5 comparisons are required to assess whether an abstractive approach improves the baseline.",
-  "limitations": "Only the extractive baseline was evaluated in this run. The neural comparisons, training-set statistics and factuality audit are pending. The block sample and non-stemmed scorer differ from the full notebook protocol.",
+  "analysis": "Lead-1 reached ROUGE-L 12.73, and the recurrent model reached 0.00. 83.8% of reference bigrams were absent from their articles, making exact extraction a weak match for many references. Truncation removed some context from 90.4% of training articles. The GRU repeated trigrams in 0 of 80 outputs. The T5 audit file includes 20 full articles and generated summaries; detailed fact coding requires separate review.",
+  "conclusion": "The pilot provides an extractive baseline and a comparison for generative systems. Longer context and factual review would test whether ROUGE captures substantive summary quality.",
+  "limitations": "CPU pilot. The subsets and context are smaller than specified. T5 used 40 training articles, with the encoder frozen. The 20-summary factuality audit was not completed.",
   "references": [
-    "Narayan, Cohen and Lapata, Don't Give Me the Details, Just the Summary! EMNLP 2018.",
-    "XSum dataset card, https://huggingface.co/datasets/EdinburghNLP/xsum"
+    "Narayan, Cohen and Lapata, Don't Give Me the Details, Just the Summary! Topic-Aware Convolutional Neural Networks for Extreme Summarization, EMNLP 2018.",
+    "XSum dataset card, https://huggingface.co/datasets/EdinburghNLP/xsum",
+    "Raffel et al., Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer, JMLR, 2020."
   ],
   "figures": [
     {
-      "path": "figures/lead1_rouge.png",
-      "caption": "Mean test-set ROUGE F1 for first-sentence extraction."
+      "path": "figures/article_lengths.png",
+      "caption": "Training article lengths."
+    },
+    {
+      "path": "figures/loss.png",
+      "caption": "Train and validation cross-entropy."
     }
   ]
 }
