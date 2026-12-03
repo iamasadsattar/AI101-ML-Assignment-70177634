@@ -1,0 +1,152 @@
+\documentclass[conference,a4paper,10pt]{IEEEtran}
+\usepackage{graphicx,tabularx,booktabs,capt-of,xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\raggedbottom
+\hypersetup{pdfauthor={Asad Sattar},pdftitle={B1 Detecting Fraudulent Job Postings}}
+\begin{document}
+\title{B1 | Detecting Fraudulent Job Postings}
+\author{\IEEEauthorblockN{Asad Sattar \quad SAP ID 70177634 \quad Section A}
+\IEEEauthorblockA{The University of Lahore, Department of Intelligent Systems\\
+AI-101 Introduction to Artificial Intelligence \quad Dr.\ Muhammad Awais\\
+GitHub repository URL pending}}
+\maketitle
+
+
+\section{Introduction}
+
+Fraudulent job ads can waste applicants' time or solicit personal data. LightGBM, selected on validation F1, achieved 0.852 test F1 for fraud.
+
+\section{Problem Statement}
+
+Supervised binary classification maps free text and listing metadata to fraud versus genuine. Fraud F1 and area under the precision-recall curve summarized as average precision (AP) are primary.
+
+\section{Dataset Used}
+
+EMSCAD contains real and labelled fraudulent job ads. The Kaggle listing reports a CC0 Public Domain licence. The five text fields were concatenated, stripped of HTML and whitespace-normalized. ID and salary range were excluded. Missing text was treated as empty; missing category values were encoded.
+
+\section{Dataset Statistics}
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\begingroup\small\setlength{\tabcolsep}{2.2pt}
+\captionof{table}{Dataset statistics}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{.40\columnwidth}X}
+\toprule
+Property & Value \\
+\midrule
+Ads & 17880 \\
+Genuine / fraud & 17014 / 866 \\
+Train / validation / test & 12516 / 2682 / 2682 \\
+Missing company profile & 18.5\% \\
+Median words, real / fraud & 355 / 224 \\
+TF-IDF vocabulary & 20000 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\centering
+\includegraphics[width=\columnwidth,height=36mm,keepaspectratio]{figure-1.png}
+\captionof{figure}{Text lengths by label.}
+\end{minipage}
+\end{center}
+
+\section{Methodology}
+
+Stratified 70/15/15 holdouts used seed 42. Train-only pipelines applied sublinear unigram/bigram TF-IDF (min df 3), scaled numeric indicators and capped one-hot categories. Class weights offset imbalance. Each classification threshold maximized validation fraud F1 before final holdout evaluation.
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\begingroup\small\setlength{\tabcolsep}{2.2pt}
+\captionof{table}{Model settings}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{.24\columnwidth}XX}
+\toprule
+Model & Search or design & Selected \\
+\midrule
+Logistic regression & Fixed & C=1, balanced \\
+Linear SVM & Fixed & C=0.3, balanced \\
+LightGBM & Fixed & 220 trees, 31 leaves, lr=0.08 \\
+Threshold & Validation PR thresholds & F1 maximum \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+\section{Results and Analysis}
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\begingroup\small\setlength{\tabcolsep}{2.2pt}
+\captionof{table}{Test-set results}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}Xccccc}
+\toprule
+Model & Prec. & Recall & F1 & AP & ROC-AUC \\
+\midrule
+Logistic regression & 0.854 & 0.808 & 0.830 & 0.904 & 0.988 \\
+Linear SVM & 0.940 & 0.838 & 0.886 & 0.942 & 0.989 \\
+LightGBM & 0.912 & 0.800 & 0.852 & 0.926 & 0.992 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\begingroup\small\setlength{\tabcolsep}{2.2pt}
+\captionof{table}{Same-estimator feature ablation}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}Xccccc}
+\toprule
+Model & Prec. & Recall & F1 & AP & ROC-AUC \\
+\midrule
+Structured & 0.689 & 0.700 & 0.695 & 0.767 & 0.955 \\
+Text & 0.848 & 0.815 & 0.831 & 0.894 & 0.980 \\
+Combined & 0.912 & 0.800 & 0.852 & 0.926 & 0.992 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\centering
+\includegraphics[width=\columnwidth,height=36mm,keepaspectratio]{figure-2.png}
+\captionof{figure}{Held-out precision-recall curve.}
+\end{minipage}
+\end{center}
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\centering
+\includegraphics[width=\columnwidth,height=36mm,keepaspectratio]{figure-3.png}
+\captionof{figure}{Confusion matrix for the validation-selected LightGBM on the held-out test set.}
+\end{minipage}
+\end{center}
+
+A genuine-only classifier attains 95.16\% accuracy on the full corpus but finds zero fraud. Validation selected LightGBM; linear SVM had the highest holdout fraud F1 (0.886). Combined LightGBM improved over text alone by 0.021 F1 and predicted 104 true frauds, 26 misses and 10 false alarms. Fraud rates were 15.9\% without a company logo and 2.0\% with one. Top positive logistic coefficients included the terms accion, aptitude staffing, link, earn and money and categories such as Cincinnati, Houston and Oil \& Energy. The accounting clerk, land-survey crew chief and receptionist false alarms all lacked a profile and logo, showing that sparse metadata can flag a genuine ad.
+
+Reported PR-AUC is average precision; random splits may share closely related listings. Linear SVM reached its default iteration cap during fitting.
+
+\section{Conclusion}
+
+Fraud F1 and AP expose the false-negative burden hidden by accuracy. A stronger validation would split by employer or posting campaign to estimate performance on novel fraud patterns.
+
+\section*{AI Use Disclosure}
+
+OpenAI Codex generated the experiment code, ran the experiments locally, and drafted this report from the saved outputs.
+
+\section*{References}
+
+[1] Kaggle/EMSCAD, Real or Fake Job Posting Prediction. \url{https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobposting-prediction}\par
+
+[2] Vidros et al., Automatic Detection of Online Recruitment Frauds. International Journal of Information Security Science, 2017.\par
+
+[3] Scikit-learn and LightGBM documentation.\par
+
+\end{document}
