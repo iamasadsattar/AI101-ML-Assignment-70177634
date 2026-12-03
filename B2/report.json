@@ -170,5 +170,5 @@
       "caption": "Holdout prediction residuals."
     }
   ],
-  "limitations": "Sparse tails and possible near-duplicate notes remain after exact deduplication."
+  "limitations": "Sparse tails and possible near-duplicate notes remain after exact deduplication. Averaged SGD reached its 240-iteration cap during fitting."
 }
