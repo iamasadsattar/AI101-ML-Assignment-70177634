@@ -1,0 +1,126 @@
+\documentclass[conference,a4paper,10pt]{IEEEtran}
+\usepackage{graphicx,tabularx,booktabs,capt-of,xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\raggedbottom
+\hypersetup{pdfauthor={Asad Sattar},pdftitle={C3 Image Captioning with Frozen CNNs and an LSTM Decoder}}
+\begin{document}
+\title{C3 | Image Captioning with Frozen CNNs and an LSTM Decoder}
+\author{\IEEEauthorblockN{Asad Sattar \quad SAP ID 70177634 \quad Section A}
+\IEEEauthorblockA{The University of Lahore, Department of Intelligent Systems\\
+AI-101 Introduction to Artificial Intelligence \quad Dr.\ Muhammad Awais\\
+GitHub repository URL pending}}
+\maketitle
+
+
+\section{Introduction}
+
+Compared two frozen CNN encoders with a merge LSTM decoder. The highest corpus BLEU-4 was 0.00 with EfficientNet-B0 greedy.
+
+\section{Problem Statement}
+
+Generate an English word sequence describing one photograph. Evaluate corpus BLEU-1 through BLEU-4 against all five human references for each held-out image.
+
+\section{Dataset Used}
+
+Used Flickr8k mirror jxie/flickr8k, Parquet tables. Flickr8k pairs everyday photos with descriptions. The split is by image, with all five captions in the same partition. Captions are lowercased, stripped of punctuation and wrapped in start/end tokens.
+
+\section{Dataset Statistics}
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\begingroup\small\setlength{\tabcolsep}{2.2pt}
+\captionof{table}{Dataset statistics}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{.40\columnwidth}X}
+\toprule
+Property & Value \\
+\midrule
+Image train / validation / test & 100 / 20 / 30 \\
+References per image & 5 \\
+Training vocabulary before / after min count & 879 / 190 \\
+Caption tokens mean / median & 10.8 / 11.0 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\centering
+\includegraphics[width=\columnwidth,height=36mm,keepaspectratio]{figure-1.png}
+\captionof{figure}{Training caption lengths.}
+\end{minipage}
+\end{center}
+
+\section{Methodology}
+
+Seed 42. Extracted and cached features from frozen ImageNet-pretrained ResNet-50 and EfficientNet-B0 encoders. Merged a dense image representation with an LSTM caption-prefix state. Used teacher forcing, AdamW at 0.001 and validation loss for checkpoint selection. Decoder training on cpu: ResNet-50 1.8 s, EfficientNet-B0 1.4 s.
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\begingroup\small\setlength{\tabcolsep}{2.2pt}
+\captionof{table}{Model settings}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{.24\columnwidth}XX}
+\toprule
+Model & Search or design & Selected \\
+\midrule
+ResNet-50 & Frozen CNN / max and chosen epochs & 5 / 5 \\
+EfficientNet-B0 & Frozen CNN / max and chosen epochs & 5 / 5 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+\section{Results and Analysis}
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\begingroup\small\setlength{\tabcolsep}{2.2pt}
+\captionof{table}{Test-set results}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}Xccccc}
+\toprule
+Decoder & B-1 & B-2 & B-3 & B-4 & Words \\
+\midrule
+ResNet-50 greedy & 15.01 & 0.00 & 0.00 & 0.00 & 2 \\
+ResNet-50 beam 3 & 13.20 & 0.00 & 0.00 & 0.00 & 2 \\
+ResNet-50 beam 5 & 11.34 & 0.00 & 0.00 & 0.00 & 2 \\
+EfficientNet-B0 greedy & 12.81 & 0.00 & 0.00 & 0.00 & 2 \\
+EfficientNet-B0 beam 3 & 17.56 & 0.00 & 0.00 & 0.00 & 1 \\
+EfficientNet-B0 beam 5 & 12.90 & 0.00 & 0.00 & 0.00 & 1 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\centering
+\includegraphics[width=\columnwidth,height=36mm,keepaspectratio]{figure-2.png}
+\captionof{figure}{Three high-overlap and three low-overlap outputs.}
+\end{minipage}
+\end{center}
+
+ResNet-50: beam-3 and beam-5 changed BLEU-4 by -0.00 and -0.00. Distinct-word counts were 2, 2 and 2 in greedy, beam-3 and beam-5. EfficientNet-B0: beam-3 and beam-5 changed BLEU-4 by -0.00 and -0.00. Distinct-word counts were 2, 1 and 1 in greedy, beam-3 and beam-5. The learner can reuse frequent subject and action phrases because these achieve high token probability. The qualitative panel contrasts high- and low-overlap captions.
+
+Reduced CPU pilot using 100 / 20 / 30 images and 112-pixel model crops. Results do not cover the required full-size split.
+
+\section{Conclusion}
+
+The choice of backbone and decoding width changed both BLEU and vocabulary diversity in this evaluation. Review low-overlap images before attributing errors to the model alone.
+
+\section*{AI Use Disclosure}
+
+OpenAI Codex generated the experiment code, ran the experiments locally, and drafted this report from the saved outputs.
+
+\section*{References}
+
+[1] Hodosh, Young and Hockenmaier, Framing Image Description as a Ranking Task, JAIR, 2013.\par
+
+[2] Flickr8k, \url{https://www.kaggle.com/datasets/adityajn105/flickr8k}\par
+
+[3] Torchvision pretrained model documentation, \url{https://docs.pytorch.org/vision/stable/models.html}\par
+
+\end{document}
