@@ -1,0 +1,130 @@
+\documentclass[conference,a4paper,10pt]{IEEEtran}
+\usepackage{graphicx,tabularx,booktabs,capt-of,xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\raggedbottom
+\hypersetup{pdfauthor={Asad Sattar},pdftitle={A3 Dry Bean Variety Recognition from Shape Features}}
+\begin{document}
+\title{A3 | Dry Bean Variety Recognition from Shape Features}
+\author{\IEEEauthorblockN{Asad Sattar \quad SAP ID 70177634 \quad Section A}
+\IEEEauthorblockA{The University of Lahore, Department of Intelligent Systems\\
+AI-101 Introduction to Artificial Intelligence \quad Dr.\ Muhammad Awais\\
+GitHub repository URL pending}}
+\maketitle
+
+
+\section{Introduction}
+
+Sorting bean varieties by seed geometry can automate quality control. RBF SVM performed best on validation and obtained test macro-F1 0.934.
+
+\section{Problem Statement}
+
+Assign one of seven variety labels to each grain using 16 shape features. Macro-F1 weights classes equally, making performance on rarer varieties visible.
+
+\section{Dataset Used}
+
+UCI Dry Bean, CC BY 4.0. High-resolution images were segmented to extract 12 dimensions and four shape factors. Repeated predictors were deduplicated before splitting and any conflicting-label duplicates were excluded.
+
+\section{Dataset Statistics}
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\begingroup\small\setlength{\tabcolsep}{2.2pt}
+\captionof{table}{Dataset statistics}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{.40\columnwidth}X}
+\toprule
+Property & Value \\
+\midrule
+Raw / cleaned rows & 13611 / 13543 \\
+Numerical inputs / missing & 16 / 0 \\
+Train / validation / test & 9480 / 2031 / 2032 \\
+BARBUNYA & 1322 \\
+BOMBAY & 522 \\
+CALI & 1630 \\
+DERMASON & 3546 \\
+HOROZ & 1860 \\
+SEKER & 2027 \\
+SIRA & 2636 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\centering
+\includegraphics[width=\columnwidth,height=36mm,keepaspectratio]{figure-1.png}
+\captionof{figure}{Training class counts and projection onto the first two principal components.}
+\end{minipage}
+\end{center}
+
+\section{Methodology}
+
+Stratified 70/15/15 split with seed 42. Fit scalers on training data only and selected candidates by validation macro-F1. Fit PCA in the pipeline, using the selected model's hyperparameters for each k.
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\begingroup\small\setlength{\tabcolsep}{2.2pt}
+\captionof{table}{Model settings}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{.24\columnwidth}XX}
+\toprule
+Model & Search or design & Selected \\
+\midrule
+Logistic & C 0.1, 1, 10 & C=10, class weight None \\
+Weighted logistic & C 0.1, 1, 10; balanced & C=1, class weight balanced \\
+RBF SVM & C 1, 5, 20; gamma scale or 0.01 & C=1, gamma=scale \\
+Forest & 150 trees; depth 10, 20, unlimited & 150 trees, depth None \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+\section{Results and Analysis}
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\begingroup\small\setlength{\tabcolsep}{2.2pt}
+\captionof{table}{Test-set results}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}Xcccc}
+\toprule
+Model & Accuracy & Macro-F1 & Weighted F1 & Val. macro-F1 \\
+\midrule
+Logistic & 0.922 & 0.935 & 0.922 & 0.931 \\
+Logistic weighted & 0.917 & 0.933 & 0.917 & 0.929 \\
+RBF SVM & 0.921 & 0.934 & 0.921 & 0.939 \\
+Random forest & 0.921 & 0.934 & 0.921 & 0.933 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\centering
+\includegraphics[width=\columnwidth,height=36mm,keepaspectratio]{figure-2.png}
+\captionof{figure}{Selected model confusion matrix and PCA dimension comparison.}
+\end{minipage}
+\end{center}
+
+DERMASON and SIRA were the most frequently confused pair (82 combined errors). Middle-50\% ranges do not overlap on the five highest-ranked features, so much of the confusion occurs in their tails or multivariate combinations. At the fixed baseline C=10, class weighting changed test macro-F1 from 0.935 to 0.932 and accuracy from 0.922 to 0.916. 8 PCA components preserved 98\% of the best validation PCA score and yielded test macro-F1 0.934. Per-class precision/recall: BARBUNYA 0.943/0.914, BOMBAY 1.000/1.000, CALI 0.935/0.935, DERMASON 0.911/0.904, HOROZ 0.947/0.953, SEKER 0.948/0.954, SIRA 0.861/0.874.
+
+\section{Conclusion}
+
+RBF SVM achieved macro-F1 0.934. Future work should check whether weaker classes can be separated by texture or additional imaging.
+
+\section*{AI Use Disclosure}
+
+OpenAI Codex generated the experiment code, ran the experiments locally, and drafted this report from the saved outputs.
+
+\section*{References}
+
+[1] Dry Bean, UCI Machine Learning Repository, 2020. \url{https://doi.org/10.24432/C50S4B}\par
+
+[2] F. Pedregosa et al., Scikit-learn: Machine Learning in Python, JMLR 12, 2825-2830, 2011. \url{https://www.jmlr.org/papers/v12/pedregosa11a.html}\par
+
+[3] Rice University, Dry Bean CSV mirror. \url{https://www.stat.rice.edu/~scottdw/stat541/PROJECTS/uci-data/DRY-BEAN/}\par
+
+\end{document}
