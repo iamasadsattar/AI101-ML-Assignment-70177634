@@ -1,0 +1,66 @@
+{
+  "title": "Abstractive Summarisation of BBC News Articles",
+  "introduction": "This partial experiment evaluates a first-sentence baseline on XSum. Lead-1 reached 11.53 ROUGE-L on 1,000 held-out articles.",
+  "problem": "Generate a single English sentence summarising an article. The baseline copies an article's first sentence. Overlap is measured by average ROUGE F1.",
+  "dataset": "XSum pairs BBC news articles with one-sentence summaries. Records came from the official test partition through the Hugging Face dataset viewer.",
+  "statistics": [
+    [
+      "Evaluated test articles",
+      "1,000"
+    ],
+    [
+      "Unique article IDs",
+      "1,000"
+    ],
+    [
+      "Sampling blocks",
+      "10 x 100"
+    ],
+    [
+      "Generated tokens, mean",
+      "20.91"
+    ]
+  ],
+  "methodology": "Selected ten distinct groups of 100 contiguous articles with seed 42. Extracted the first sentence at terminal punctuation or a line break. Computed ROUGE F1 from lowercase alphanumeric tokens, without stemming. ROUGE-L uses longest common subsequence.",
+  "settings": [
+    [
+      "Lead-1",
+      "First sentence boundary",
+      "Punctuation or newline"
+    ],
+    [
+      "Evaluation",
+      "Stemmer",
+      "None"
+    ]
+  ],
+  "results_headers": [
+    "Model",
+    "R-1",
+    "R-2",
+    "R-L",
+    "Tokens"
+  ],
+  "results": [
+    [
+      "Lead-1",
+      "15.47",
+      "1.57",
+      "11.53",
+      "20.91"
+    ]
+  ],
+  "analysis": "Lead-1 had much lower bigram than unigram overlap. For example, one opening sentence refers to a revised estimate without naming the estimated number of fighters, while the reference gives both the number and the location. A first sentence may supply a detail while depending on context given elsewhere.",
+  "conclusion": "On this XSum sample, first-sentence extraction had limited overlap with the reference. The GRU and T5 comparisons are required to assess whether an abstractive approach improves the baseline.",
+  "limitations": "Only the extractive baseline was evaluated in this run. The neural comparisons, training-set statistics and factuality audit are pending. The block sample and non-stemmed scorer differ from the full notebook protocol.",
+  "references": [
+    "Narayan, Cohen and Lapata, Don't Give Me the Details, Just the Summary! EMNLP 2018.",
+    "XSum dataset card, https://huggingface.co/datasets/EdinburghNLP/xsum"
+  ],
+  "figures": [
+    {
+      "path": "figures/lead1_rouge.png",
+      "caption": "Mean test-set ROUGE F1 for first-sentence extraction."
+    }
+  ]
+}
