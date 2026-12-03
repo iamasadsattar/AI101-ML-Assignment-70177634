@@ -1,0 +1,159 @@
+\documentclass[conference,a4paper,10pt]{IEEEtran}
+\usepackage{graphicx,tabularx,booktabs,capt-of,xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\raggedbottom
+\hypersetup{pdfauthor={Asad Sattar},pdftitle={B3 Predicting Clothing Review Star Ratings}}
+\begin{document}
+\title{B3 | Predicting Clothing Review Star Ratings}
+\author{\IEEEauthorblockN{Asad Sattar \quad SAP ID 70177634 \quad Section A}
+\IEEEauthorblockA{The University of Lahore, Department of Intelligent Systems\\
+AI-101 Introduction to Artificial Intelligence \quad Dr.\ Muhammad Awais\\
+GitHub repository URL pending}}
+\maketitle
+
+
+\section{Introduction}
+
+Recovering star sentiment from review language may aid monitoring of unlabelled feedback. The validation-selected Linear SVM with class weighting achieved 0.467 test macro-F1.
+
+\section{Problem Statement}
+
+Predict one of five ordered star classes from review language and metadata. Macro-F1 weights rare ratings equally; ordinal MAE distinguishes adjacent from distant mistakes.
+
+\section{Dataset Used}
+
+The anonymized women's e-commerce dataset contains customer review titles, text, star scores, age, feedback and product categories. Kaggle lists the archive as CC0 Public Domain. Empty review text was dropped and titles merged into review text. Recommended IND was excluded because it is supplied alongside the rating and leaks user sentiment that is unavailable at prediction time.
+
+\section{Dataset Statistics}
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\begingroup\small\setlength{\tabcolsep}{2.2pt}
+\captionof{table}{Dataset statistics}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{.40\columnwidth}X}
+\toprule
+Property & Value \\
+\midrule
+Kept / removed & 22641 / 845 \\
+Ratings 1 through 5 & 821 / 1549 / 2823 / 4908 / 12540 \\
+Train / validation / test & 15848 / 3396 / 3397 \\
+Median review words & 59 \\
+TF-IDF vocabulary & 3000 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\centering
+\includegraphics[width=\columnwidth,height=36mm,keepaspectratio]{figure-1.png}
+\captionof{figure}{Star-rating distribution after filtering.}
+\end{minipage}
+\end{center}
+
+\section{Methodology}
+
+Seed 42 stratified the 70/15/15 split. Training-only TF-IDF used word unigrams/bigrams; structured features were standardized numeric age, review length and log(1+feedback), plus one-hot division, department and class. Validation macro-F1 selected the estimator and class weighting. Three-class labels grouped 1--2, 3 and 4--5 stars.
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\begingroup\small\setlength{\tabcolsep}{2.2pt}
+\captionof{table}{Model settings}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{.24\columnwidth}XX}
+\toprule
+Model & Search or design & Selected \\
+\midrule
+Logistic & Plain / balanced & C=2 \\
+Linear SVM & Plain / balanced & C=0.3 \\
+LightGBM & Plain / balanced & 25 trees, 15 leaves, lr=0.13 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+\section{Results and Analysis}
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\begingroup\small\setlength{\tabcolsep}{2.2pt}
+\captionof{table}{Test-set results}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}Xcccc}
+\toprule
+Model & Acc. & Macro F1 & Wtd. F1 & Ord. MAE \\
+\midrule
+Logistic plain & 0.658 & 0.457 & 0.639 & 0.430 \\
+Logistic bal. & 0.609 & 0.467 & 0.624 & 0.495 \\
+Linear SVM plain & 0.649 & 0.427 & 0.620 & 0.455 \\
+Linear SVM bal. & 0.642 & 0.467 & 0.640 & 0.466 \\
+LightGBM plain & 0.619 & 0.349 & 0.561 & 0.554 \\
+LightGBM bal. & 0.566 & 0.432 & 0.582 & 0.593 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\begingroup\small\setlength{\tabcolsep}{2.2pt}
+\captionof{table}{Same-estimator feature ablation}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}Xcccc}
+\toprule
+Model & Acc. & Macro F1 & Wtd. F1 & Ord. MAE \\
+\midrule
+Structured & 0.508 & 0.193 & 0.421 & 0.878 \\
+Text & 0.646 & 0.476 & 0.643 & 0.460 \\
+Combined & 0.642 & 0.467 & 0.640 & 0.466 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\begingroup\small\setlength{\tabcolsep}{2.2pt}
+\captionof{table}{Grouped sentiment on same holdout}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}Xccc}
+\toprule
+Model & Acc. & Macro F1 & Wtd. F1 \\
+\midrule
+Mapped 5-class & 0.806 & 0.614 & 0.814 \\
+Trained 3-class & 0.826 & 0.640 & 0.829 \\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{minipage}
+\end{center}
+
+\begin{center}
+\begin{minipage}{\columnwidth}
+\centering
+\includegraphics[width=\columnwidth,height=36mm,keepaspectratio]{figure-2.png}
+\captionof{figure}{Final five-rating confusion matrix.}
+\end{minipage}
+\end{center}
+
+The most confused adjacent pair was 4 versus 5 stars (481 cases). Reviews with praise and fit or quality caveats can plausibly fall on either side of that boundary. Test recall at stars 1--5 was 0.44, 0.31, 0.43, 0.37, 0.85. Combined macro-F1 differed from text by -0.009. A separately trained three-class model scored 0.640 macro-F1 on grouped labels, compared with 0.614 for mapping the five-class outputs. Groups can suit triage when exact star distinctions are unnecessary. Sample errors: 4\(\rightarrow\)5: "The large is perfect for me and is just my style - not too baggy but just shapely enough to where to the office with or without leggings, as the "; 2\(\rightarrow\)4: "If you are over 25, this top probably is not for you. it is absolutely see-thru. great style and beautiful light fabric, but you can see right th"; 4\(\rightarrow\)5: "I purchased this online without seeing in person and was pleasantly surprised. i have purchased clothing made from netting with embroidered damas".
+
+The sample comes from a single anonymized store; review feedback is appropriate only if available at prediction time.
+
+\section{Conclusion}
+
+Grouping stars can simplify triage, at the cost of losing exact ratings. Evaluation on reviews from future products would better establish generalization.
+
+\section*{AI Use Disclosure}
+
+OpenAI Codex generated the experiment code, ran the experiments locally, and drafted this report from the saved outputs.
+
+\section*{References}
+
+[1] N. Potapov, Women's E-Commerce Clothing Reviews. Kaggle. \url{https://www.kaggle.com/datasets/nicapotato/womens-ecommerce-clothing-reviews}\par
+
+[2] Scikit-learn and LightGBM documentation.\par
+
+\end{document}
