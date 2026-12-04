@@ -1,8 +1,8 @@
 {
   "title": "Abstractive Summarisation of BBC News Articles",
-  "introduction": "Single-sentence BBC summaries provide a test of abstractive generation. The evaluated Lead-1 and attention GRU achieved ROUGE-L scores of 12.73 and 0.00, respectively.",
+  "introduction": "On the same 80 held-out XSum articles, Lead-1 scored 12.73 ROUGE-L, the GRU scored 0.00, and fine-tuned T5-small scored 13.44.",
   "problem": "Map each BBC article to a single generated summary. Measure mean stemmed ROUGE F1 on the same held-out examples and compare generated lengths.",
-  "dataset": "XSum pairs BBC news articles with professionally written one-sentence summaries. Each subset was sampled only from its official partition using seed 42.",
+  "dataset": "XSum pairs BBC news articles with professionally written one-sentence summaries. Each subset was sampled only from its official partition using seed 42. The Hugging Face card lists the licence as unknown.",
   "statistics": [
     [
       "Train / validation / test",
@@ -77,9 +77,9 @@
       "18.66"
     ]
   ],
-  "analysis": "Lead-1 reached ROUGE-L 12.73, and the recurrent model reached 0.00. 83.8% of reference bigrams were absent from their articles, making exact extraction a weak match for many references. Truncation removed some context from 90.4% of training articles. The GRU repeated trigrams in 0 of 80 outputs. The T5 audit file includes 20 full articles and generated summaries; detailed fact coding requires separate review.",
-  "conclusion": "The pilot provides an extractive baseline and a comparison for generative systems. Longer context and factual review would test whether ROUGE captures substantive summary quality.",
-  "limitations": "CPU pilot. The subsets and context are smaller than specified. T5 used 40 training articles, with the encoder frozen. The 20-summary factuality audit was not completed.",
+  "analysis": "The T5-small pilot improved ROUGE-L by 0.71 points over Lead-1. 83.8% of reference bigrams were absent from the corresponding articles, which limits extraction. The recurrent model cap truncated 90.4% of training inputs and could exclude later facts. Its mean one-token outputs often consisted only of punctuation in the examples, so output collapse was the larger issue than phrase repetition. Codex checked 20 fine-tuned T5 pilot outputs against their source articles. 2 contained an unsupported factual assertion. One moved a football result to after a future league split, and another attributed a player’s Bristol appearances to Bath. Omissions and unfinished phrases were recorded separately because they do not by themselves introduce a false fact.",
+  "conclusion": "The small fine-tuned T5 pilot slightly improved overlap over Lead-1. Longer context and a larger factuality audit would test whether this advantage persists.",
+  "limitations": "Local CPU pilot with reduced samples and context. T5 used 40 training articles and a frozen encoder. Audit results apply to the 20 reviewed pilot outputs.",
   "references": [
     "Narayan, Cohen and Lapata, Don't Give Me the Details, Just the Summary! Topic-Aware Convolutional Neural Networks for Extreme Summarization, EMNLP 2018.",
     "XSum dataset card, https://huggingface.co/datasets/EdinburghNLP/xsum",
