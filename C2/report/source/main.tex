@@ -15,79 +15,101 @@ GitHub repository URL pending}}
 
 \section{Introduction}
 
-This partial experiment evaluates a first-sentence baseline on XSum. Lead-1 reached 11.53 ROUGE-L on 1,000 held-out articles.
+On the same 80 held-out XSum articles, Lead-1 scored 12.73 ROUGE-L, the GRU scored 0.00, and fine-tuned T5-small scored 13.44.
 
 \section{Problem Statement}
 
-Generate a single English sentence summarising an article. The baseline copies an article's first sentence. Overlap is measured by average ROUGE F1.
+Map each BBC article to a single generated summary. Measure mean stemmed ROUGE F1 on the same held-out examples and compare generated lengths.
 
 \section{Dataset Used}
 
-XSum pairs BBC news articles with one-sentence summaries. Records came from the official test partition through the Hugging Face dataset viewer.
+XSum pairs BBC news articles with professionally written one-sentence summaries. Each subset was sampled only from its official partition using seed 42. The Hugging Face card lists the licence as unknown.
 
 \section{Dataset Statistics}
 
 \begin{center}
+\begin{minipage}{\columnwidth}
 \begingroup\small\setlength{\tabcolsep}{2.2pt}
 \captionof{table}{Dataset statistics}
 \begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{.40\columnwidth}X}
 \toprule
 Property & Value \\
 \midrule
-Evaluated test articles & 1,000 \\
-Unique article IDs & 1,000 \\
-Sampling blocks & 10 x 100 \\
-Generated tokens, mean & 20.91 \\
+Train / validation / test & 500 / 80 / 80 \\
+Article tokens mean / median / p95 & 443 / 355 / 1070 \\
+Summary tokens mean / median / p95 & 23 / 23 / 33 \\
+Mean article/reference compression & 20.1 \\
+Novel reference bigrams & 83.8\% \\
+Articles above the nominal 400-token limit & 44.2\% \\
 \bottomrule
 \end{tabularx}
 \endgroup
+\end{minipage}
 \end{center}
 
 \begin{center}
+\begin{minipage}{\columnwidth}
+\centering
 \includegraphics[width=\columnwidth,height=36mm,keepaspectratio]{figure-1.png}
-\captionof{figure}{Mean test-set ROUGE F1 for first-sentence extraction.}
+\captionof{figure}{Training article lengths.}
+\end{minipage}
 \end{center}
 
 \section{Methodology}
 
-Selected ten distinct groups of 100 contiguous articles with seed 42. Extracted the first sentence at terminal punctuation or a line break. Computed ROUGE F1 from lowercase alphanumeric tokens, without stemming. ROUGE-L uses longest common subsequence.
+Compared Lead-1 with a teacher-forced attention GRU using train-only vocabularies and validation-loss selection. The recurrent source cap was 128 tokens, and training took 17.3 s on cpu. Fine-tuned T5-small for two epochs on 40 articles in 37.5 s. Used beam-4 and disallowed repeated trigrams.
 
 \begin{center}
+\begin{minipage}{\columnwidth}
 \begingroup\small\setlength{\tabcolsep}{2.2pt}
 \captionof{table}{Model settings}
 \begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{.24\columnwidth}XX}
 \toprule
 Model & Search or design & Selected \\
 \midrule
-Lead-1 & First sentence boundary & Punctuation or newline \\
-Evaluation & Stemmer & None \\
+Attention GRU & Embed / hidden / batch & 40 / 48 / 24 \\
+Recurrent training & AdamW / max epochs / selected epoch & 0.001 / 3 / 3 \\
+T5-small & Epochs / source / target cap & 2 / 128 / 24 \\
 \bottomrule
 \end{tabularx}
 \endgroup
+\end{minipage}
 \end{center}
 
 \section{Results and Analysis}
 
 \begin{center}
+\begin{minipage}{\columnwidth}
 \begingroup\small\setlength{\tabcolsep}{2.2pt}
 \captionof{table}{Test-set results}
 \begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}Xcccc}
 \toprule
-Model & R-1 & R-2 & R-L & Tokens \\
+System & R-1 & R-2 & R-L & Tokens \\
 \midrule
-Lead-1 & 15.47 & 1.57 & 11.53 & 20.91 \\
+Lead-1 & 16.96 & 1.73 & 12.73 & 23.18 \\
+Attention GRU & 0.00 & 0.00 & 0.00 & 1.00 \\
+Fine-tuned T5-small & 17.30 & 2.21 & 13.44 & 18.66 \\
 \bottomrule
 \end{tabularx}
 \endgroup
+\end{minipage}
 \end{center}
 
-Lead-1 had much lower bigram than unigram overlap. For example, one opening sentence refers to a revised estimate without naming the estimated number of fighters, while the reference gives both the number and the location. A first sentence may supply a detail while depending on context given elsewhere.
+\begin{center}
+\begin{minipage}{\columnwidth}
+\centering
+\includegraphics[width=\columnwidth,height=36mm,keepaspectratio]{figure-2.png}
+\captionof{figure}{Train and validation cross-entropy.}
+\end{minipage}
+\end{center}
 
-Only the extractive baseline was evaluated in this run. The neural comparisons, training-set statistics and factuality audit are pending. The block sample and non-stemmed scorer differ from the full notebook protocol.
+The T5-small pilot improved ROUGE-L by 0.71 points over Lead-1. 83.8\% of reference bigrams were absent from the corresponding articles, which limits extraction. The recurrent model cap truncated 90.4\% of training inputs and could exclude later facts. Its mean one-token outputs often consisted only of punctuation in the examples, so output collapse was the larger issue than phrase repetition. Codex checked 20 fine-tuned T5 pilot outputs against their source articles. 2 contained an unsupported factual assertion. One moved a football result to after a future league split, and another attributed a player's Bristol appearances to Bath. Omissions and unfinished phrases were recorded separately because they do not by themselves introduce a false fact.
+
+Local CPU pilot with reduced samples and context. T5 used 40 training articles and a frozen encoder. Audit results apply to the 20 reviewed pilot outputs.
 
 \section{Conclusion}
 
-On this XSum sample, first-sentence extraction had limited overlap with the reference. The GRU and T5 comparisons are required to assess whether an abstractive approach improves the baseline.
+The small fine-tuned T5 pilot slightly improved overlap over Lead-1. Longer context and a larger factuality audit would test whether this advantage persists.
 
 \section*{AI Use Disclosure}
 
@@ -95,8 +117,10 @@ OpenAI Codex generated the experiment code, ran the experiments locally, and dra
 
 \section*{References}
 
-[1] Narayan, Cohen and Lapata, Don't Give Me the Details, Just the Summary! EMNLP 2018.\par
+[1] Narayan, Cohen and Lapata, Don't Give Me the Details, Just the Summary! Topic-Aware Convolutional Neural Networks for Extreme Summarization, EMNLP 2018.\par
 
 [2] XSum dataset card, \url{https://huggingface.co/datasets/EdinburghNLP/xsum}\par
+
+[3] Raffel et al., Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer, JMLR, 2020.\par
 
 \end{document}
