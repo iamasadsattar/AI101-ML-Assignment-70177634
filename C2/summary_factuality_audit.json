@@ -1,0 +1,112 @@
+[
+  {
+    "index": 0,
+    "verdict": "supported",
+    "fragment": false,
+    "reason": "The article confirms that the former Doctor Who actress joined Kevin Hart, Jack Black and Dwayne Johnson in the production. Leaving the actress and film unnamed is an omission."
+  },
+  {
+    "index": 1,
+    "verdict": "supported",
+    "fragment": true,
+    "reason": "The article confirms McClean signed a one-year deal at McDiarmid Park. The unfinished clause about the midfielder adds no checkable fact."
+  },
+  {
+    "index": 2,
+    "verdict": "supported",
+    "fragment": true,
+    "reason": "The article describes virtual reality as using glasses with video screens. The sentence about the impression created by the glasses trails off without describing that impression."
+  },
+  {
+    "index": 3,
+    "verdict": "supported",
+    "fragment": true,
+    "reason": "The article reports that Worcestershire defeated Glamorgan in under two and a half days. The trailing words add no checkable assertion."
+  },
+  {
+    "index": 4,
+    "verdict": "supported",
+    "fragment": false,
+    "reason": "The article attributes both privacy and visual-impact concerns over the CCTV system to the Eye and Dunsden Parish Council."
+  },
+  {
+    "index": 5,
+    "verdict": "supported",
+    "fragment": false,
+    "reason": "The article attributes to North Wales Chief Constable Mark Polin the forecast that the police would bear much of the impact of further Home Office cuts."
+  },
+  {
+    "index": 6,
+    "verdict": "supported",
+    "fragment": false,
+    "reason": "The article states that third seed Tomas Berdych was to play Italy's Andreas Seppi in the second semifinal. Making no mention of Karlovic's main upset is an omission."
+  },
+  {
+    "index": 7,
+    "verdict": "supported",
+    "fragment": false,
+    "reason": "The article identifies the winning UK Euromillions ticket as the eighth such ticket that year and fourth that month. Omitting the lottery's name makes the summary less specific."
+  },
+  {
+    "index": 8,
+    "verdict": "supported",
+    "fragment": true,
+    "reason": "The article lists Charter's $10.4 billion Bright House Networks acquisition. The phrase about the combined firms does not complete a factual claim."
+  },
+  {
+    "index": 9,
+    "verdict": "supported",
+    "fragment": false,
+    "reason": "The article ties the Stormont crisis to allegations about IRA members and Kevin McGuigan's murder and reports a DUP response. The summary keeps the allegation qualified and leaves the details of the response out."
+  },
+  {
+    "index": 10,
+    "verdict": "supported",
+    "reason": "The decision cites McLaren report evidence and says the suspensions should last through 31 October. The output cuts off before the month, leaving the date incomplete."
+  },
+  {
+    "index": 11,
+    "verdict": "supported",
+    "reason": "The article says replacement floodlights were installed and theft of two lights cast doubt on the switch-on. The dangling final fragment adds no checkable claim."
+  },
+  {
+    "index": 12,
+    "verdict": "supported",
+    "reason": "The home secretary asked cabinet colleagues in December to approve tighter rules intended to cut one kind of stop and search. The unfinished ending adds no assertion."
+  },
+  {
+    "index": 13,
+    "verdict": "supported",
+    "reason": "The source confirms at least four deaths in clashes between police and demonstrators. The output drops the lower-bound qualifier and clips the president’s surname without making another complete claim."
+  },
+  {
+    "index": 14,
+    "verdict": "unsupported",
+    "reason": "Motherwell had already moved into fourth above St Johnstone. The article describes the league split as still in the future and links it to a conditional top-half guarantee, rather than to the move into fourth."
+  },
+  {
+    "index": 15,
+    "verdict": "unsupported",
+    "reason": "The nine appearances this term were for Bristol. The article reports seven league appearances for Bath, so the output attaches the nine-game total to the wrong club."
+  },
+  {
+    "index": 16,
+    "verdict": "supported",
+    "reason": "The source places the Hatters 14 points clear at the top of the Conference Premier and confirms they had been in the division since 2009."
+  },
+  {
+    "index": 17,
+    "verdict": "supported",
+    "reason": "The story identifies Rainey as 62 and reports a suspected heart attack in a stadium stand. The output preserves the uncertainty."
+  },
+  {
+    "index": 18,
+    "verdict": "supported",
+    "reason": "The source says a gunman held 18 hostages for 17 hours on 15 December, bringing the city to a standstill. Omitting the anniversary ceremony leaves out the current event but does not invent a fact."
+  },
+  {
+    "index": 19,
+    "verdict": "supported",
+    "reason": "The article reports that Ian Murray urged the party to draw inspiration from past leaders including Smith, Dewar and Brown. The message about the next generation is omitted."
+  }
+]
