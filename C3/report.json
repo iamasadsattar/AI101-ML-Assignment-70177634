@@ -2,7 +2,7 @@
   "title": "Image Captioning with Frozen CNNs and an LSTM Decoder",
   "introduction": "Compared two frozen CNN encoders with a merge LSTM decoder. The highest corpus BLEU-4 was 11.66 with ResNet-50 beam 5.",
   "problem": "Generate an English word sequence describing one photograph. Evaluate corpus BLEU-1 through BLEU-4 against all five human references for each held-out image.",
-  "dataset": "Used Flickr8k mirror jxie/flickr8k, Parquet tables. Flickr8k pairs everyday photos with descriptions. The split is by image, with all five captions in the same partition. Captions are lowercased, stripped of punctuation and wrapped in start/end tokens.",
+  "dataset": "Used Flickr8k mirror jxie/flickr8k, Parquet tables. Flickr8k pairs everyday photos with descriptions. The split is by image, with all five captions in the same partition. Captions are lowercased, stripped of punctuation and wrapped in start/end tokens. The pilot uses the public mirror; the full-run configuration uses the Kaggle Flickr8k archive.",
   "statistics": [
     [
       "Image train / validation / test",
@@ -92,8 +92,8 @@
       "79"
     ]
   ],
-  "analysis": "ResNet-50: beam-3 and beam-5 changed BLEU-4 by +1.89 and +3.22. Distinct-word counts were 81, 76 and 76 in greedy, beam-3 and beam-5. EfficientNet-B0: beam-3 and beam-5 changed BLEU-4 by +1.33 and +2.08. Distinct-word counts were 77, 80 and 79 in greedy, beam-3 and beam-5. The learner can reuse frequent subject and action phrases because these achieve high token probability. The qualitative panel contrasts high- and low-overlap captions.",
-  "conclusion": "The choice of backbone and decoding width changed both BLEU and vocabulary diversity in this evaluation. Review low-overlap images before attributing errors to the model alone.",
+  "analysis": "ResNet-50: beam-3 and beam-5 changed BLEU-4 by +1.89 and +3.22. Distinct-word counts were 81, 76 and 76 in greedy, beam-3 and beam-5. EfficientNet-B0: beam-3 and beam-5 changed BLEU-4 by +1.33 and +2.08. Distinct-word counts were 77, 80 and 79 in greedy, beam-3 and beam-5. The learner can reuse frequent subject and action phrases because these achieve high token probability. The qualitative panel contrasts high- and low-overlap captions. The low-overlap captions doubled the dog count in the Frisbee photo, missed the corn-eating activity and repeated a colour phrase, and misidentified the foreground dancers in the street scene.",
+  "conclusion": "Beam-5 improved BLEU-4 on both backbones in the pilot, while the outputs still showed errors in object count and action. The same comparison is configured for the full dataset.",
   "limitations": "Reduced CPU pilot using 300 / 50 / 100 images and 112-pixel model crops. The held-out mirror block is disjoint from the initial debugging pilot and does not cover the required full-size split.",
   "references": [
     "Hodosh, Young and Hockenmaier, Framing Image Description as a Ranking Task, JAIR, 2013.",
@@ -108,6 +108,10 @@
     {
       "path": "figures/caption_examples.png",
       "caption": "Three high-overlap and three low-overlap outputs."
+    },
+    {
+      "path": "figures/loss.png",
+      "caption": "Training and validation loss for the two caption decoders."
     }
   ]
 }
