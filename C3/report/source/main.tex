@@ -23,7 +23,7 @@ Generate an English word sequence describing one photograph. Evaluate corpus BLE
 
 \section{Dataset Used}
 
-Used Flickr8k mirror jxie/flickr8k, Parquet tables. Flickr8k pairs everyday photos with descriptions. The split is by image, with all five captions in the same partition. Captions are lowercased, stripped of punctuation and wrapped in start/end tokens.
+Used Flickr8k mirror jxie/flickr8k, Parquet tables. Flickr8k pairs everyday photos with descriptions. The split is by image, with all five captions in the same partition. Captions are lowercased, stripped of punctuation and wrapped in start/end tokens. The pilot uses the public mirror; the full-run configuration uses the Kaggle Flickr8k archive.
 
 \section{Dataset Statistics}
 
@@ -98,18 +98,26 @@ EfficientNet-B0 beam 5 & 45.28 & 28.44 & 16.66 & 9.68 & 79 \\
 \begin{center}
 \begin{minipage}{\columnwidth}
 \centering
-\includegraphics[width=\columnwidth,height=36mm,keepaspectratio]{figure-2.png}
+\includegraphics[width=\columnwidth,height=59mm,keepaspectratio]{figure-2.png}
 \captionof{figure}{Three high-overlap and three low-overlap outputs.}
 \end{minipage}
 \end{center}
 
-ResNet-50: beam-3 and beam-5 changed BLEU-4 by +1.89 and +3.22. Distinct-word counts were 81, 76 and 76 in greedy, beam-3 and beam-5. EfficientNet-B0: beam-3 and beam-5 changed BLEU-4 by +1.33 and +2.08. Distinct-word counts were 77, 80 and 79 in greedy, beam-3 and beam-5. The learner can reuse frequent subject and action phrases because these achieve high token probability. The qualitative panel contrasts high- and low-overlap captions.
+\begin{center}
+\begin{minipage}{\columnwidth}
+\centering
+\includegraphics[width=\columnwidth,height=36mm,keepaspectratio]{figure-3.png}
+\captionof{figure}{Training and validation loss for the two caption decoders.}
+\end{minipage}
+\end{center}
+
+ResNet-50: beam-3 and beam-5 changed BLEU-4 by +1.89 and +3.22. Distinct-word counts were 81, 76 and 76 in greedy, beam-3 and beam-5. EfficientNet-B0: beam-3 and beam-5 changed BLEU-4 by +1.33 and +2.08. Distinct-word counts were 77, 80 and 79 in greedy, beam-3 and beam-5. The learner can reuse frequent subject and action phrases because these achieve high token probability. The qualitative panel contrasts high- and low-overlap captions. The low-overlap captions doubled the dog count in the Frisbee photo, missed the corn-eating activity and repeated a colour phrase, and misidentified the foreground dancers in the street scene.
 
 Reduced CPU pilot using 300 / 50 / 100 images and 112-pixel model crops. The held-out mirror block is disjoint from the initial debugging pilot and does not cover the required full-size split.
 
 \section{Conclusion}
 
-The choice of backbone and decoding width changed both BLEU and vocabulary diversity in this evaluation. Review low-overlap images before attributing errors to the model alone.
+Beam-5 improved BLEU-4 on both backbones in the pilot, while the outputs still showed errors in object count and action. The same comparison is configured for the full dataset.
 
 \section*{AI Use Disclosure}
 
