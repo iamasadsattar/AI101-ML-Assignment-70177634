@@ -1,68 +1,68 @@
 [
   {
-    "image": "768331eac5ac7f8542a9a0ac",
-    "prediction": "a a <unk> <unk>",
+    "image": "efce8269a0eded444b0f2f08",
+    "prediction": "a brown dog is running on the grass",
     "references": [
-      "a woman wearing a white helmeted looking up as she is calming a huge rock wall",
-      "A woman is climbing up a steep mountain over water .",
-      "People mountain climbing .",
-      "People rock crawl up a steep obstacle .",
-      "These helmeted people are rock climbing outdoors ."
+      "A brown and white Sheltie leaping over a rail .",
+      "A collie is running through an obstacle course",
+      "Collie jumping over a training hurdle that is on the grass .",
+      "Collie making a jump over a yellow hurdle .",
+      "The dog is leaping over a hurdle ."
     ]
   },
   {
-    "image": "73a7a959deb52e10f309b37e",
-    "prediction": "a a <unk> <unk> <unk>",
+    "image": "d43a220103cc6a640da340a7",
+    "prediction": "a man is jumping on a dirt",
     "references": [
-      "A little boy takes a picture at the park .",
-      "A young boy is looking through binoculars at a playground .",
-      "A young boy wearing a blue and red hat is using a camera near a swing set .",
-      "Little boy takes photos outside .",
-      "The little boy is taking a picture with the camera ."
+      "A man in blue jumping a dirt bike .",
+      "A man on a dirt bike , airborne .",
+      "A man on a motorcycle is jumping over a dirt hill in front of spectators .",
+      "A motocross rider wearing a blue uniform flies through the air .",
+      "A person in blue on a bike in midair ."
     ]
   },
   {
-    "image": "5ede7ded77f2fd42d75c26bf",
-    "prediction": "a <unk> <unk> <unk>",
+    "image": "b1c96bf7fc354787e859e038",
+    "prediction": "a brown dog is jumping in the water",
     "references": [
-      "During a game of rugby , a man tackles another .",
-      "Men play football .",
-      "The guys are playing a sport .",
-      "The man with the soccor ball is being hit by another man .",
-      "Three men play ball in a field ."
+      "A brown dog up to its neck in water",
+      "A dog is almost all the way in the water and takes a drink .",
+      "A dog , possibly a basset hound , stands nose-deep in pond water .",
+      "A large dog wades through shallow water .",
+      "The brown dog is taking a drink while wading in the water ."
     ]
   },
   {
-    "image": "67d16bfaf2dd3e4b8040edf9",
-    "prediction": "a <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk>",
+    "image": "58e9d6c7ce404e64df433557",
+    "prediction": "two dogs dogs on the grass",
     "references": [
-      "A boy is jumping on a bed .",
-      "A boy jumped up from the green bed .",
-      "A boy jumps from one bed to another .",
-      "A small child is jumping on a bed .",
-      "The boy in blue shorts is bouncing on the bed ."
+      "A black and white dog is going after an orange Frisbee .",
+      "A black and white dog leaps to catch an orange Frisbee .",
+      "A black and white dog prepares to catch a Frisbee .",
+      "a dog about to jump to catch a Frisbee",
+      "dog jumping for Frisbee"
     ]
   },
   {
-    "image": "decd4a6baf6379bacfd6d7bf",
-    "prediction": "a <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk>",
+    "image": "11591b393f922a64b1aa194f",
+    "prediction": "a little girl in a white and white and white and white and white and white and white and white and white and white and white and white and",
     "references": [
-      "A group of people stand together and look at the camera .",
-      "A man , a woman , a girl , and a younger girl look puzzled and concerned .",
-      "A man , woman and one girl face the camera , while one girl faces away .",
-      "Oriental man , and two women facing camera and young child with back to camera .",
-      "Three people looking concerned facing us , a girl in a backback facing away ."
+      "Two cute little girls enjoying corn on the cob .",
+      "Two girls enjoy corn on the cob while sitting on a curb .",
+      "Two little girls sitting on the edge of a street eating corn on the cob .",
+      "Two young girls are sitting on the street eating corn .",
+      "Two young girls eating corn on the cob on a sidewalk without shoes ."
     ]
   },
   {
-    "image": "f4cdf59e21d6c489377eef1e",
-    "prediction": "a a <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk>",
+    "image": "ad011700190b38a5e2ddb41b",
+    "prediction": "a man in a red shirt and a black and white and white and a black and white and white and black and white and white and white and",
     "references": [
-      "Two elderly people walk down a city sidewalk by words written in chalk .",
-      "Two men walk along a busy city street with words printed on the sidewalk .",
-      "Two men walk through a city with words on the street .",
-      "Two older men in business attire are walking in a city , text graffiti is visible on the sidewalk .",
-      "Two people walk down a city street that has writing on it ."
+      "The girls dance to the street musicians",
+      "Two girls in puffy skirts are dancing in front of some musicians in the street .",
+      "Two women are dancing while men play music behind them .",
+      "Two women dancing on a walkway with band in the background and pedestrians walking by",
+      "Two women in fluffy skirts dancing to music played by men , asking for money , while others pass them by ."
     ]
   }
 ]
