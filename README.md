@@ -14,7 +14,7 @@ The provisional graded tasks are A1, B1 and C1. The six remaining tasks are for 
 | B3 | [B3_notebook.ipynb](B3/B3_notebook.ipynb) | Executed locally | [PDF](B3/report/70177634_B3_Report.pdf) |
 | C1 | [C1_notebook.ipynb](C1/C1_notebook.ipynb) | Executed CPU pilot | [PDF](C1/report/70177634_C1_Report.pdf) |
 | C2 | [C2_Lead1_executed.ipynb](C2/C2_Lead1_executed.ipynb), [C2_notebook.ipynb](C2/C2_notebook.ipynb) | Executed CPU pilot | [PDF](C2/report/70177634_C2_Report.pdf) |
-| C3 | [C3_notebook.ipynb](C3/C3_notebook.ipynb) | Pending | [PDF](C3/report/70177634_C3_Report.pdf) |
+| C3 | [C3_notebook.ipynb](C3/C3_notebook.ipynb) | Executed CPU pilot | [PDF](C3/report/70177634_C3_Report.pdf) |
 
 Read each report and notebook for the precise experiment scope. A local CPU pilot does not establish results for a larger Colab run.
 
