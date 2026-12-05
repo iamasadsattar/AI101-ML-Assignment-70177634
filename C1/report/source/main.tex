@@ -9,13 +9,13 @@
 \author{\IEEEauthorblockN{Asad Sattar \quad SAP ID 70177634 \quad Section A}
 \IEEEauthorblockA{The University of Lahore, Department of Intelligent Systems\\
 AI-101 Introduction to Artificial Intelligence \quad Dr.\ Muhammad Awais\\
-GitHub repository URL pending}}
+\url{https://github.com/iamasadsattar/AI101-ML-Assignment-70177634}}}
 \maketitle
 
 
 \section{Introduction}
 
-This experiment measures English-to-Urdu translation with a word-level recurrent encoder and attention decoder. Beam-4 decoding achieved 0.01 BLEU on the evaluated OPUS-100 test split.
+Trained a word-level attention GRU on 50,000 cleaned English--Urdu pairs. Beam-4 reached 4.58 BLEU, compared with 26.71 for MarianMT on 2,000 held-out pairs.
 
 \section{Problem Statement}
 
@@ -23,7 +23,7 @@ The model maps an English sentence to an Urdu token sequence. Corpus sacreBLEU a
 
 \section{Dataset Used}
 
-OPUS-100 English--Urdu consists of parallel text from OPUS sources. Empty and duplicate pairs, extreme length ratios, sequences over 30 tokens and targets without Urdu-script letters were removed from the training sample. The official held-out partition was retained for evaluation. The Hugging Face dataset card lists the licence as unknown.
+OPUS-100 English--Urdu consists of parallel text from OPUS sources. Empty and duplicate pairs, extreme length ratios, sequences over 30 tokens and targets without Urdu-script letters were removed from the training sample. The official held-out partition was retained for evaluation. The Hugging Face dataset card lists its licence as unknown.
 
 \section{Dataset Statistics}
 
@@ -35,17 +35,17 @@ OPUS-100 English--Urdu consists of parallel text from OPUS sources. Empty and du
 \toprule
 Property & Value \\
 \midrule
-Sampled raw training pairs & 4800 \\
-After dropping empty pairs & 4800 \\
-After exact deduplication & 4789 \\
-After excluding length ratios above 3 & 4743 \\
-After excluding sequences over 30 tokens & 2598 \\
-After requiring Urdu letters in targets & 2576 \\
-Train / validation / test & 1600 / 250 / 160 \\
-EN mean / median tokens & 14.9 / 14.0 \\
-UR mean / median tokens & 15.9 / 15.0 \\
-EN / UR vocabulary with specials & 2000 / 2000 \\
-Test OOV rate EN / UR & 12.2\% / 10.5\% \\
+Sampled raw training pairs & 150000 \\
+After dropping empty pairs & 150000 \\
+After exact deduplication & 147800 \\
+After excluding length ratios above 3 & 146430 \\
+After excluding sequences over 30 tokens & 80315 \\
+After requiring Urdu letters in targets & 79897 \\
+Train / validation / test & 50000 / 2000 / 2000 \\
+EN mean / median tokens & 14.8 / 14.0 \\
+UR mean / median tokens & 15.7 / 15.0 \\
+EN / UR vocabulary with specials & 8000 / 8000 \\
+Test OOV rate EN / UR & 3.7\% / 4.0\% \\
 \bottomrule
 \end{tabularx}
 \endgroup
@@ -62,7 +62,7 @@ Test OOV rate EN / UR & 12.2\% / 10.5\% \\
 
 \section{Methodology}
 
-Seed 42. Train-only capped word vocabularies make the unknown-word rate measurable. A GRU encoder and a teacher-forced GRU decoder learn Luong-style attention. AdamW uses gradient clipping and restores the minimum validation-loss checkpoint. Beam scores use length normalization. Training took 88.0 seconds on Intel64 Family 6 Model 78 Stepping 3, GenuineIntel.
+Seed 42. Train-only capped word vocabularies make the unknown-word rate measurable. A GRU encoder and a teacher-forced GRU decoder learn Luong-style attention. AdamW uses gradient clipping and restores the minimum validation-loss checkpoint. Beam scores use length normalization. Training took 130.3 seconds on Tesla T4.
 
 \begin{center}
 \begin{minipage}{\columnwidth}
@@ -72,9 +72,9 @@ Seed 42. Train-only capped word vocabularies make the unknown-word rate measurab
 \toprule
 Model & Search or design & Selected \\
 \midrule
-Attention GRU & Embed / hidden / batch & 48 / 64 / 48 \\
+Attention GRU & Embed / hidden / batch & 128 / 192 / 96 \\
 Optimizer & AdamW learning rate / patience & 0.001 / 2 \\
-Training & Maximum / selected epoch & 3 / 3 \\
+Training & Maximum / selected epoch & 12 / 6 \\
 \bottomrule
 \end{tabularx}
 \endgroup
@@ -91,9 +91,9 @@ Training & Maximum / selected epoch & 3 / 3 \\
 \toprule
 Model & sacreBLEU & chrF \\
 \midrule
-GRU greedy & 0.02 & 2.71 \\
-GRU beam 4 & 0.01 & 1.79 \\
-MarianMT & 25.08 & 40.91 \\
+GRU greedy & 4.19 & 17.30 \\
+GRU beam 4 & 4.58 & 17.60 \\
+MarianMT & 26.71 & 43.79 \\
 \bottomrule
 \end{tabularx}
 \endgroup
@@ -112,21 +112,21 @@ MarianMT & 25.08 & 40.91 \\
 \begin{minipage}{\columnwidth}
 \centering
 \includegraphics[width=\columnwidth,height=36mm,keepaspectratio]{figure-3.png}
-\captionof{figure}{Decoder attention for two held-out sentences. Full-size plots and translation examples are in the notebook.}
+\captionof{figure}{Decoder attention for two held-out sentences. The notebook includes ten translation examples.}
 \end{minipage}
 \end{center}
 
-Both GRU BLEU scores were below 0.03. Beam-4 reduced chrF by 0.92. 160 beam outputs contained <unk>, 0 repeated at least one bigram, and 0 were empty. These automatic flags identify surface errors. They do not measure mistranslation or word-order errors. MarianMT changed BLEU by +25.07 compared with the custom beam decoder. It was trained on OPUS sources, so shared material is a potential confound that these runs did not quantify. For beam-4 GRU, source lengths 1-10, 11-20, 21-30 and 31+ tokens scored 0.188, 0.076, 0.057 and 0.001 BLEU. The long-source drop is consistent with truncation and weak learned representations. The example translations show the recurrent decoder often emitted the Urdu word for and plus unknown tokens, losing the input meaning.
+Beam-4 changed BLEU by +0.39 and chrF by +0.30. 463 beam outputs contained <unk>, 695 repeated at least one bigram, and 0 were empty. These automatic flags identify surface errors. They do not measure mistranslation or word-order errors. MarianMT changed BLEU by +22.13 compared with the custom beam decoder. It was trained on OPUS sources, so shared material is a potential confound that these runs did not quantify.
 
-CPU pilot with smaller train, validation and test samples than the task specifies.  MarianMT used greedy decoding in the pilot.
+Some held-out examples have noisy or misaligned references, and sacreBLEU warned about reference punctuation spacing. Scores use the same held-out references and international tokenizer for all three comparisons.
 
 \section{Conclusion}
 
-Changing beam width changed token overlap in this evaluation. A subword model could address unknown tokens and should be compared on the identical held-out set.
+Beam-4 modestly improved the attention GRU, while pretrained MarianMT kept a large advantage. Subword tokenization could reduce the GRU's unknown-token errors.
 
 \section*{AI Use Disclosure}
 
-OpenAI Codex generated the experiment code, ran the experiments locally, and drafted this report from the saved outputs.
+OpenAI Codex generated the experiment code, ran it on Google Colab · Tesla T4, checked the saved results, and drafted this report.
 
 \section*{References}
 
