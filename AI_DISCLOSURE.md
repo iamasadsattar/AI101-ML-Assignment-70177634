@@ -1,3 +1,3 @@
 # AI Use Disclosure
 
-OpenAI Codex produced the implementation, executed the recorded local runs, and drafted the corresponding reports and supporting documentation. Run scope, missing comparisons and verification limits are recorded by task. The assignment author should verify that each output can be reproduced and that the report agrees with the notebook before submission.
+OpenAI Codex prepared the experiment code, executed and checked the notebooks, and drafted the reports. The execution environment and any reduced-scope runs are identified in the README table and each report. OpenAI Codex also reviewed the source-supported facts in the C2 audit.
