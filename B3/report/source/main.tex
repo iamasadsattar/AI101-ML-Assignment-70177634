@@ -9,7 +9,7 @@
 \author{\IEEEauthorblockN{Asad Sattar \quad SAP ID 70177634 \quad Section A}
 \IEEEauthorblockA{The University of Lahore, Department of Intelligent Systems\\
 AI-101 Introduction to Artificial Intelligence \quad Dr.\ Muhammad Awais\\
-GitHub repository URL pending}}
+\url{https://github.com/iamasadsattar/AI101-ML-Assignment-70177634}}}
 \maketitle
 
 
@@ -138,7 +138,7 @@ Trained 3-class & 0.826 & 0.640 & 0.829 \\
 \end{minipage}
 \end{center}
 
-The most confused adjacent pair was 4 versus 5 stars (481 cases). Reviews with praise and fit or quality caveats can plausibly fall on either side of that boundary. Test recall at stars 1--5 was 0.44, 0.31, 0.43, 0.37, 0.85. Combined macro-F1 differed from text by -0.009. A separately trained three-class model scored 0.640 macro-F1 on grouped labels, compared with 0.614 for mapping the five-class outputs. Groups can suit triage when exact star distinctions are unnecessary. Sample errors: 4\(\rightarrow\)5: "The large is perfect for me and is just my style - not too baggy but just shapely enough to where to the office with or without leggings, as the "; 2\(\rightarrow\)4: "If you are over 25, this top probably is not for you. it is absolutely see-thru. great style and beautiful light fabric, but you can see right th"; 4\(\rightarrow\)5: "I purchased this online without seeing in person and was pleasantly surprised. i have purchased clothing made from netting with embroidered damas".
+The most confused adjacent pair was 4 versus 5 stars (481 cases). Reviews with praise and fit or quality caveats can plausibly fall on either side of that boundary. Test recall at stars 1--5 was 0.44, 0.31, 0.43, 0.37, 0.85. Combined macro-F1 differed from text by -0.009. A separately trained three-class model scored 0.640 macro-F1 on grouped labels, compared with 0.614 for mapping the five-class outputs. Groups can suit triage when exact star distinctions are unnecessary. Three errors illustrate the overlap. The 4\(\rightarrow\)5 review calls the fit “perfect” and the item “just my style,” both strongly positive cues. The 2\(\rightarrow\)4 review praises the style and fabric despite rejecting the top as see-through. The final 4\(\rightarrow\)5 review opens with “pleasantly surprised,” which can resemble a five-star endorsement.
 
 The sample comes from a single anonymized store; review feedback is appropriate only if available at prediction time.
 
