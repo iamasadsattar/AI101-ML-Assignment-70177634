@@ -1,72 +1,72 @@
 [
   {
-    "source": "Ha Mim",
-    "reference": "ح م",
-    "GRU greedy": "اور <unk> <unk>",
-    "GRU beam 4": "اور <unk> <unk>",
-    "MarianMT": "حٰم"
+    "source": "My 50 hours of community service meant cleaning a city I didn't care about.",
+    "reference": "کے بارے میں میں پرواہ نہیں ایک شہر کی صفائی کا مطلب کمیونٹی کی خدمت میری 50 گھنٹے",
+    "GRU greedy": "میری یاد میں ایک <unk> <unk> میں ایک <unk> <unk> میں ایک <unk> <unk> میں <unk> کے <unk> میں ہوں گے",
+    "GRU beam 4": "میری یاد میں ایک <unk> <unk> کے <unk> میں ایک <unk> <unk> کے <unk> میں ہوں گے ۔",
+    "MarianMT": "کمیونٹی سروس کے 50 گھنٹے کا مطلب تھا کہ میں نے اس شہر کی صفائی نہیں کی تھی."
   },
   {
-    "source": "I know.",
-    "reference": "ہم نظام کھو رہے ہیں.",
-    "GRU greedy": "اور اور <unk> <unk>",
-    "GRU beam 4": "اور <unk> <unk>",
-    "MarianMT": "مجھے معلوم ہے."
+    "source": "UM, HE'S MY MOM'S BOYFRIEND.",
+    "reference": "UM، وہ میری ماں اور پریمی کے.",
+    "GRU greedy": "<unk> ، <unk> ، <unk> ، <unk> ، <unk> ، <unk> .",
+    "GRU beam 4": "<unk> ، <unk> ، <unk> .",
+    "MarianMT": "Sangmin، وہ میری ماں کے دوست ہے."
   },
   {
-    "source": "And the earth – how it has been spread out?",
-    "reference": "اور زمین کی طرف نہیں دیکھتے کہ کیسے بچھائی گئی ہے۔",
-    "GRU greedy": "اور اور اور <unk> <unk>",
-    "GRU beam 4": "اور اور <unk> <unk>",
-    "MarianMT": "اور زمین کو، کیسے بچھائی گئی،"
+    "source": "Those [believers] who responded to Allah and the Messenger after injury had struck them. For those who did good among them and feared Allah is a great reward -",
+    "reference": "جن لوگوں نے زخم کھانے کے بعد بھی اللہ اور رسول کی پکار پر لبیک کہا اُن میں جو اشخاص نیکوکار اور پرہیز گار ہیں اُن کے لیے بڑا اجر ہے",
+    "GRU greedy": "جو لوگ اللہ کے بعد ان کے بعد ان کے بعد ان کے بعد ان کے بعد ان کے بعد بھی ان کے بعد ان کے بعد بھی اور اللہ بڑا فضل ہے",
+    "GRU beam 4": "جن لوگوں نے کفر اختیار کیا اور ان کے بعد ان کے بعد ان کے بعد ان کے بعد ان کے بعد ان کے بعد بھی برباد کردیا",
+    "MarianMT": "جن لوگوں نے زخم کھا چکنے کے بعد بھی اللہ اور رسول (صلی اللہ علیہ وآلہ وسلم) کے حکم پر لبیک کہا، اُن میں جو صاحبانِ اِحسان ہیں اور پرہیزگار ہیں، ان کے لئے بڑا اَجر ہے،"
   },
   {
-    "source": "He said: \"O my Lord! How shall I have a son, when my wife is barren and I have grown quite decrepit from old age?\"",
-    "reference": "زکریا نے (از راہ تعجب) کہا اے میرے پروردگار! میرے ہاں لڑکا کیسے ہوگا؟ جبکہ میری بیوی بانجھ ہے اور میں بڑھاپے کی انتہا کو پہنچا ہوا ہوں۔",
-    "GRU greedy": "اور اور اور <unk> <unk>",
-    "GRU beam 4": "اور اور <unk> <unk>",
-    "MarianMT": "زکریا نے عرض کی پروردگار میرے فرزند کس طرح ہوگا جب کہ میری بیوی بانجھ ہے اور میں بھی بڑھاپے کی آخری حد کو پہنچ گیا ہوں"
+    "source": "Family lives in Kuwait. We've been listening in on their calls.",
+    "reference": "فون کال سننے سے پتہ چلا کہ اس کا خاندان کویت میں ہے",
+    "GRU greedy": "<unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> میں <unk> <unk> کے <unk> میں <unk> کے <unk> میں <unk> کے <unk> میں <unk> کے <unk> میں <unk>",
+    "GRU beam 4": "<unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> میں <unk> <unk> کے <unk> میں <unk> کے <unk> میں <unk> <unk>",
+    "MarianMT": "ہم نے ان کے فون پر سن رہے ہیں."
+  },
+  {
+    "source": "As a fellow member of the artist community, I can testify that there is hardly an artist in this country who has not received a death threat for some reason or the other.",
+    "reference": "فنکار برادری کے ایک رکن کی حیثیت سے میں پوری ذمہ داری سے یہ بات کہہ رہا ہوں کہ اس ملک میں شائد ہی کوئی فنکار ایسا ہو کہ جسے کسی نہ کسی وجہ سے قتل کی دھمکی نہ ملی ہو۔",
+    "GRU greedy": "اور وہ جو <unk> <unk> میں ایک <unk> <unk> ہے اور نہ کوئی پناہ گاہ ہے ،",
+    "GRU beam 4": "اور جو شخص اپنے گھر والوں میں سے ایک گروہ ایسا کرنے والا نہیں ہے جو کبھی ختم نہیں کرتا ہے",
+    "MarianMT": "مَیں اِس بات کی تصدیق کر سکتا ہوں کہ اس مُلک میں کوئی مشرک نہیں جس کو کسی وجہ سے موت کا خطرہ نہ ہو ۔"
+  },
+  {
+    "source": "Six gunmen dressed in paramilitary uniforms entered the Army Public School in Peshawar, with only murder on their minds. More than a hundred and thirty innocent, beautiful, and hopeful children had their lives snatched from them in the most terrifying way possible.",
+    "reference": "کچھ ہی دیر بعد میرے شوہر نے مجھے ایک ایس ایم ایس کیا ،اس نے لکھا کہ ہم جب ایسی ہی عمر میں تھےاور صبح ہی صبح اسکول میں اسمبلی میں کھڑے ہوتے تھے تو ہم ایسے کسی واقعے کا، تصور بھی نہیں کرسکتے تھے۔",
+    "GRU greedy": "<unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk>",
+    "GRU beam 4": "<unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk> <unk>",
+    "MarianMT": "ایس آئی ایس آئی ایس آئی اے میں چھ بندوقیں اسکول میں داخل ہوئیں، اپنے دماغ پر صرف ایک سو اور تیس سے زائد زخمی ہوئے، اور بچوں کو امید ہے کہ وہ ان سے سب سے زیادہ خوفناک طریقے سے اپنی جانیں چھین لیں."
+  },
+  {
+    "source": "He created man",
+    "reference": "انسان کو پیدا کیا ہے",
+    "GRU greedy": "اچھل نے انسان کو پیدا کیا",
+    "GRU beam 4": "اسی نے انسان کو پیدا کیا ہے",
+    "MarianMT": "اسی نے انسان کو پیدا کیا۔"
   },
   {
     "source": "paper size",
     "reference": "paper size",
-    "GRU greedy": "اور اور <unk> <unk>",
-    "GRU beam 4": "اور <unk> <unk>",
+    "GRU greedy": "<unk>",
+    "GRU beam 4": "<unk>",
     "MarianMT": "کاغذ کا سائز"
   },
   {
-    "source": "And pray: \"O my Lord, let my entry be with honour, and let my exit be with honour, and grant me power from You which would help (sustain) me.\"",
-    "reference": "اور دعا کرو کہ پروردگار، مجھ کو جہاں بھی تو لے جا سچائی کے ساتھ لے جا اور جہاں سے بھی نکال سچائی کے ساتھ نکال اور اپنی طرف سے ایک اقتدار کو میرا مددگار بنا دے",
-    "GRU greedy": "اور اور اور <unk> <unk>",
-    "GRU beam 4": "اور اور <unk> <unk>",
-    "MarianMT": "اور دعا کیا کریں کہ اے میرے پروردگار مجھے جہاں لے جا اچھی طرح لے جا اور جہاں سے نکال اچھی طرح نکال اور میرے لئے اپنے پاس سے غلبہ اور امداد مقرر فرما دے"
+    "source": "paper size",
+    "reference": "paper size",
+    "GRU greedy": "<unk>",
+    "GRU beam 4": "<unk>",
+    "MarianMT": "کاغذ کا سائز"
   },
   {
-    "source": "Sibtain Naqvi, a writer and social commentator, attempts to define the term further: This is a deliberate massacre of a particular community ..",
-    "reference": "مصنف سبطین نقوی نے مزید اضافہ کرتے ہوئے کہا کہ:",
-    "GRU greedy": "اور اور اور <unk> <unk>",
-    "GRU beam 4": "اور <unk> <unk>",
-    "MarianMT": "مصنف وِن‌مین نے مزید بیان کرنے کی کوشش کی کہ یہ مزید بیان کرنے کی کوشش کرتا ہے: یہ ایک مخصوص برادری کے قتل کا نتیجہ ہے۔"
-  },
-  {
-    "source": "- I'm... here.",
-    "reference": "ہاں میں یہاں ہوں",
-    "GRU greedy": "اور اور <unk> <unk>",
-    "GRU beam 4": "اور <unk> <unk>",
-    "MarianMT": "- میں یہاں ہوں."
-  },
-  {
-    "source": "And have placed therein firm and tall mountains and given you to drink of water fresh",
-    "reference": "ہم نے اس پر بلند و مضبوط پہاڑ رکھ دئیے اور ہم نے تمہیں (شیریں چشموں کے ذریعے) میٹھا پانی پلایا،",
-    "GRU greedy": "اور اور اور اور <unk> <unk>",
-    "GRU beam 4": "اور اور <unk> <unk>",
-    "MarianMT": "اور ہم نے اس میں بلند و بالا پہاڑ بنائے اور تمہیں خوشگوار (اور میٹھے) پانی سے سیراب کیا۔"
-  },
-  {
-    "source": "“And you will not be compensated except for your deeds.”",
-    "reference": "اور تمہیں (کوئی) بدلہ نہیں دیا جائے گا مگر صرف اسی کا جو تم کیا کرتے تھے،",
-    "GRU greedy": "اور اور اور <unk> <unk>",
-    "GRU beam 4": "اور <unk> <unk>",
-    "MarianMT": "اور تمہیں وہی بدلہ دیا جائے گا جو تم کیا کرتے تھے"
+    "source": "WHEN THE SKY is split asunder,",
+    "reference": "جب آسمان شگافتہ ہوجائے گا",
+    "GRU greedy": "جب آسمان پھٹ جائے گا",
+    "GRU beam 4": "جب آسمان پھٹ جائے گا",
+    "MarianMT": "جب آسمان پھٹ جائے گا"
   }
 ]
