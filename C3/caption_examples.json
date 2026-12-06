@@ -1,68 +1,68 @@
 [
   {
-    "image": "efce8269a0eded444b0f2f08",
-    "prediction": "a brown dog is running on the grass",
+    "image": "2180480870_dcaf5ac0df.jpg",
+    "prediction": "a dog is running through the grass",
     "references": [
-      "A brown and white Sheltie leaping over a rail .",
-      "A collie is running through an obstacle course",
-      "Collie jumping over a training hurdle that is on the grass .",
-      "Collie making a jump over a yellow hurdle .",
-      "The dog is leaping over a hurdle ."
+      "A brown dog is about to jump .",
+      "A dog runs through the grass .",
+      "a little brown dog running through a field of grass",
+      "Tan dog running through long grass in a park-like setting .",
+      "The large , brownish dog is running through a grassy area ."
     ]
   },
   {
-    "image": "d43a220103cc6a640da340a7",
-    "prediction": "a man is jumping on a dirt",
+    "image": "2509824208_247aca3ea3.jpg",
+    "prediction": "a brown dog is running through the grass",
     "references": [
-      "A man in blue jumping a dirt bike .",
-      "A man on a dirt bike , airborne .",
-      "A man on a motorcycle is jumping over a dirt hill in front of spectators .",
-      "A motocross rider wearing a blue uniform flies through the air .",
-      "A person in blue on a bike in midair ."
+      "A brown dog is running on the grass .",
+      "A brown dog is running very fast with his tongue out .",
+      "A brown dog running through the grass .",
+      "A brown dog runs on the grass .",
+      "A brown dog runs through the grass ."
     ]
   },
   {
-    "image": "b1c96bf7fc354787e859e038",
-    "prediction": "a brown dog is jumping in the water",
+    "image": "2220175999_081aa9cce8.jpg",
+    "prediction": "two dogs play in the water",
     "references": [
-      "A brown dog up to its neck in water",
-      "A dog is almost all the way in the water and takes a drink .",
-      "A dog , possibly a basset hound , stands nose-deep in pond water .",
-      "A large dog wades through shallow water .",
-      "The brown dog is taking a drink while wading in the water ."
+      "Two big dogs wade in the ocean",
+      "Two dogs are wading in a river .",
+      "Two dogs play in the water .",
+      "Two dogs wade in the water .",
+      "Two dogs walk in a body of water ."
     ]
   },
   {
-    "image": "58e9d6c7ce404e64df433557",
-    "prediction": "two dogs dogs on the grass",
+    "image": "2862469183_a4334b904a.jpg",
+    "prediction": "two dogs play in the grass",
     "references": [
-      "A black and white dog is going after an orange Frisbee .",
-      "A black and white dog leaps to catch an orange Frisbee .",
-      "A black and white dog prepares to catch a Frisbee .",
-      "a dog about to jump to catch a Frisbee",
-      "dog jumping for Frisbee"
+      "A big brown dog jumps over a small black dog .",
+      "A big gold-colored dog jumping over a smaller black dog .",
+      "A large brown dog jumps over a small black dog .",
+      "A large golden retriever is jumping high over another smaller , black dog .",
+      "Large brown dog is jumping over a smaller black dog ."
     ]
   },
   {
-    "image": "11591b393f922a64b1aa194f",
-    "prediction": "a little girl in a white and white and white and white and white and white and white and white and white and white and white and white and",
+    "image": "1453366750_6e8cf601bf.jpg",
+    "prediction": "a young girl in a red shirt is being held by a young girl in a red shirt",
     "references": [
-      "Two cute little girls enjoying corn on the cob .",
-      "Two girls enjoy corn on the cob while sitting on a curb .",
-      "Two little girls sitting on the edge of a street eating corn on the cob .",
-      "Two young girls are sitting on the street eating corn .",
-      "Two young girls eating corn on the cob on a sidewalk without shoes ."
+      "Two children are shown upside down .",
+      "Two girls lay upside down on their bed .",
+      "Two kids laying on a bed upside down",
+      "Two teen girls hang playfully from the side of the bed",
+      "Two women are laying upside down on a white bed ."
     ]
   },
   {
-    "image": "ad011700190b38a5e2ddb41b",
-    "prediction": "a man in a red shirt and a black and white and white and a black and white and white and black and white and white and white and",
+    "image": "2974587819_742fb7c338.jpg",
+    "prediction": "a man in a green shirt is standing next to a brick wall",
     "references": [
-      "The girls dance to the street musicians",
-      "Two girls in puffy skirts are dancing in front of some musicians in the street .",
-      "Two women are dancing while men play music behind them .",
-      "Two women dancing on a walkway with band in the background and pedestrians walking by",
-      "Two women in fluffy skirts dancing to music played by men , asking for money , while others pass them by ."
+      "A group of guys play instruments outside .",
+      "A group of men playing brass instruments .",
+      "A jazz band plays outside .",
+      "Group of men play musical instruments outdoors .",
+      "men play saxaphones outside a building ."
     ]
   }
 ]
