@@ -1,112 +1,122 @@
 [
   {
     "index": 0,
-    "verdict": "supported",
-    "fragment": false,
-    "reason": "The article confirms that the former Doctor Who actress joined Kevin Hart, Jack Black and Dwayne Johnson in the production. Leaving the actress and film unnamed is an omission."
+    "verdict": "unsupported",
+    "reason": "The foreign minister disputed the missile reports and defended general self-defence facilities. The source does not show him defending the specific deployment.",
+    "output_hash": "a8c77c921de3c8156bcb48efab25197e9067653e1d97370cde0ea2ab1cff476d"
   },
   {
     "index": 1,
-    "verdict": "supported",
-    "fragment": true,
-    "reason": "The article confirms McClean signed a one-year deal at McDiarmid Park. The unfinished clause about the midfielder adds no checkable fact."
+    "verdict": "unsupported",
+    "reason": "The quoted disappointment was conditional on conceding late goals still happening in 12 months, not on the manager leaving.",
+    "output_hash": "37609d3c29ef405b9cc9fc0fa1e1f6f9a55b0f4086d10511176171d0baab2c26"
   },
   {
     "index": 2,
-    "verdict": "supported",
-    "fragment": true,
-    "reason": "The article describes virtual reality as using glasses with video screens. The sentence about the impression created by the glasses trails off without describing that impression."
+    "verdict": "unsupported",
+    "reason": "The article calls Brook the current IBF welterweight champion and ties his claim to beating Golovkin specifically.",
+    "output_hash": "111b516aef5b533eabfc4f1f5274836ec327a4ba949c54bc9d41faa8e610b999"
   },
   {
     "index": 3,
-    "verdict": "supported",
-    "fragment": true,
-    "reason": "The article reports that Worcestershire defeated Glamorgan in under two and a half days. The trailing words add no checkable assertion."
+    "verdict": "unsupported",
+    "reason": "The article records lifetime sex-offender registration, not a life prison sentence.",
+    "output_hash": "c9fe33a04dbcb2f6039b3a58e90dc75a2854805a41ffb39e4433ef41b60f9558"
   },
   {
     "index": 4,
-    "verdict": "supported",
-    "fragment": false,
-    "reason": "The article attributes both privacy and visual-impact concerns over the CCTV system to the Eye and Dunsden Parish Council."
+    "verdict": "unsupported",
+    "reason": "The Ministry of Justice said it was asked to examine how prisons could tackle contraband. The source does not say Chelmsford Prison itself received that instruction.",
+    "output_hash": "2e0bd856e087ac2bde90ee782e04e73d6d3b9c1f920106b8854868243bdc2fcc"
   },
   {
     "index": 5,
-    "verdict": "supported",
-    "fragment": false,
-    "reason": "The article attributes to North Wales Chief Constable Mark Polin the forecast that the police would bear much of the impact of further Home Office cuts."
+    "verdict": "unsupported",
+    "reason": "The attack was at a mosque in Kano. North London is the wrong location.",
+    "output_hash": "3d1ec1659fcad77e805419c7c99ac4d2fe114959ad7ea98a8f89a1876ac1818e"
   },
   {
     "index": 6,
-    "verdict": "supported",
-    "fragment": false,
-    "reason": "The article states that third seed Tomas Berdych was to play Italy's Andreas Seppi in the second semifinal. Making no mention of Karlovic's main upset is an omission."
+    "verdict": "unsupported",
+    "reason": "Federer says he would be happy to play Murray; the article names Nadal as men's world number one.",
+    "output_hash": "b639a262f4c9a44e07ba76de86876d0ecf94debfff8aa9185ec2efead75898ec"
   },
   {
     "index": 7,
-    "verdict": "supported",
-    "fragment": false,
-    "reason": "The article identifies the winning UK Euromillions ticket as the eighth such ticket that year and fourth that month. Omitting the lottery's name makes the summary less specific."
+    "verdict": "unsupported",
+    "reason": "The player was already at Shrewsbury, resumed training and triggered an extension. The source does not report a two-year signing.",
+    "output_hash": "7554b1e5182652bfe01c7094b60e9c3ad319b76b7a6e77e905a8da6ce3e3f320"
   },
   {
     "index": 8,
-    "verdict": "supported",
-    "fragment": true,
-    "reason": "The article lists Charter's $10.4 billion Bright House Networks acquisition. The phrase about the combined firms does not complete a factual claim."
+    "verdict": "unsupported",
+    "reason": "The 6.6 percent revision is for October to December 2014. The article gives 7.3 percent for the full 2014–15 year.",
+    "output_hash": "99a467a4d8560fd48621f2563cdce460d87ba89c1efaee87086a6038d60c0f53"
   },
   {
     "index": 9,
-    "verdict": "supported",
-    "fragment": false,
-    "reason": "The article ties the Stormont crisis to allegations about IRA members and Kevin McGuigan's murder and reports a DUP response. The summary keeps the allegation qualified and leaves the details of the response out."
+    "verdict": "unsupported",
+    "reason": "Potter appears as a separate player who was injured. The described return on loan is not a two-year deal signing Potter.",
+    "output_hash": "b48c5562f2122941447f16e3dedf9aba6ad004eb0ece22a0bb80c17aefb5c39d"
   },
   {
     "index": 10,
     "verdict": "supported",
-    "reason": "The decision cites McLaren report evidence and says the suspensions should last through 31 October. The output cuts off before the month, leaving the date incomplete."
+    "reason": "The prosecutor's office is quoted as saying it searched 17 local and foreign civil society organisations in a foreign funding case.",
+    "output_hash": "a06aa58a6beb561196505f13eb31486d563d5ca86a66eba79a71ab0cb9912256"
   },
   {
     "index": 11,
-    "verdict": "supported",
-    "reason": "The article says replacement floodlights were installed and theft of two lights cast doubt on the switch-on. The dangling final fragment adds no checkable claim."
+    "verdict": "unsupported",
+    "reason": "The article says Perez stayed with Force India after exploring Renault and Williams opportunities, not that he joined on a deal with those teams.",
+    "output_hash": "9b7255bbf5c81852fc84fe745a55f7e9a46dc321463c25b1f46623806bcd96ab"
   },
   {
     "index": 12,
-    "verdict": "supported",
-    "reason": "The home secretary asked cabinet colleagues in December to approve tighter rules intended to cut one kind of stop and search. The unfinished ending adds no assertion."
+    "verdict": "unsupported",
+    "reason": "The panel was vetting UKIP leadership candidates; the police commissioner reference concerns a candidate's earlier campaign.",
+    "output_hash": "972f2fe6b984afc8c7d6d7ef20d91dc735597236a117f1923ffd29f4982f5d53"
   },
   {
     "index": 13,
-    "verdict": "supported",
-    "reason": "The source confirms at least four deaths in clashes between police and demonstrators. The output drops the lower-bound qualifier and clips the president’s surname without making another complete claim."
+    "verdict": "unsupported",
+    "reason": "The article presents a Lancashire–Yorkshire One-Day Cup meeting as conditional after the group stage, not as a scheduled first-round match.",
+    "output_hash": "2c82b5cc428f54bb6124f2fa58acd4f947e15e45b48ab0a6ab9b729704d717d7"
   },
   {
     "index": 14,
     "verdict": "unsupported",
-    "reason": "Motherwell had already moved into fourth above St Johnstone. The article describes the league split as still in the future and links it to a conditional top-half guarantee, rather than to the move into fourth."
+    "reason": "Councillors supported taking the proposal forward. Formal committee agreement to publish and adopt it was still being sought.",
+    "output_hash": "037c6f708e8f8e9cbd87c19ebfff711230a4a4b107122a36f0ba88eff2f7fa4d"
   },
   {
     "index": 15,
     "verdict": "unsupported",
-    "reason": "The nine appearances this term were for Bristol. The article reports seven league appearances for Bath, so the output attaches the nine-game total to the wrong club."
+    "reason": "The quotation is attributed correctly, but the article says UKIP proposed redirecting aid to defence, not cutting defence spending.",
+    "output_hash": "3035b6d6058266db3224419aea29a7383405634f22e9c1171e94948e97630642"
   },
   {
     "index": 16,
-    "verdict": "supported",
-    "reason": "The source places the Hatters 14 points clear at the top of the Conference Premier and confirms they had been in the division since 2009."
+    "verdict": "unsupported",
+    "reason": "The strikes were on offshore platforms, and the first-in-nearly-30-years qualification is missing.",
+    "output_hash": "4cb1687af8042ea553ab9f45b46402c4d6b21f6e9e0ab153f1851e6b9fea487e"
   },
   {
     "index": 17,
     "verdict": "supported",
-    "reason": "The story identifies Rainey as 62 and reports a suspected heart attack in a stadium stand. The output preserves the uncertainty."
+    "reason": "The article describes a charity's new online counselling and peer support for young people.",
+    "output_hash": "4737fe1ba63c4fe56b0f975d4501a8da988b951ba83d34a46203401336fac1ad"
   },
   {
     "index": 18,
-    "verdict": "supported",
-    "reason": "The source says a gunman held 18 hostages for 17 hours on 15 December, bringing the city to a standstill. Omitting the anniversary ceremony leaves out the current event but does not invent a fact."
+    "verdict": "unsupported",
+    "reason": "Down beat Meath in Division Two. The cited score was an in-game lead, and the Sigerson Cup reference concerns a player, not this fixture.",
+    "output_hash": "ec199f698b2ac1f5b8136fc8bf26e65ee02a37623111515b77a273144666c20c"
   },
   {
     "index": 19,
-    "verdict": "supported",
-    "reason": "The article reports that Ian Murray urged the party to draw inspiration from past leaders including Smith, Dewar and Brown. The message about the next generation is omitted."
+    "verdict": "unsupported",
+    "reason": "The company confirmed the death, but the article does not give the reported age.",
+    "output_hash": "0ec893a8132367eb43d97fa639622575dc60104ea3e0809e4573878dc28e9588"
   }
 ]
