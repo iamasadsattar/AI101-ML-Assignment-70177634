@@ -1,50 +1,50 @@
 {
   "title": "Abstractive Summarisation of BBC News Articles",
-  "introduction": "On the same 80 held-out XSum articles, Lead-1 scored 12.73 ROUGE-L, the GRU scored 0.00, and fine-tuned T5-small scored 13.44.",
+  "introduction": "Compared Lead-1, an attention GRU, and fine-tuned T5-small on 1,000 held-out articles. T5-small scored 23.63 ROUGE-L.",
   "problem": "Map each BBC article to a single generated summary. Measure mean stemmed ROUGE F1 on the same held-out examples and compare generated lengths.",
-  "dataset": "XSum pairs BBC news articles with professionally written one-sentence summaries. Each subset was sampled only from its official partition using seed 42. The Hugging Face card lists the licence as unknown.",
+  "dataset": "XSum pairs BBC news articles with professionally written one-sentence summaries. Each subset was sampled only from its official partition using seed 42. The Hugging Face dataset card lists the licence as unknown.",
   "statistics": [
     [
       "Train / validation / test",
-      "500 / 80 / 80"
+      "20000 / 1000 / 1000"
     ],
     [
       "Article tokens mean / median / p95",
-      "443 / 355 / 1070"
+      "429 / 339 / 1065"
     ],
     [
       "Summary tokens mean / median / p95",
-      "23 / 23 / 33"
+      "23 / 23 / 32"
     ],
     [
       "Mean article/reference compression",
-      "20.1"
+      "19.5"
     ],
     [
       "Novel reference bigrams",
-      "83.8%"
+      "83.3%"
     ],
     [
       "Articles above the nominal 400-token limit",
-      "44.2%"
+      "41.0%"
     ]
   ],
-  "methodology": "Compared Lead-1 with a teacher-forced attention GRU using train-only vocabularies and validation-loss selection. The recurrent source cap was 128 tokens, and training took 17.3 s on cpu. Fine-tuned T5-small for two epochs on 40 articles in 37.5 s. Used beam-4 and disallowed repeated trigrams.",
+  "methodology": "Compared Lead-1 with a teacher-forced attention GRU using train-only vocabularies and validation-loss selection. The recurrent source cap was 400 tokens, and training took 207.7 s on the Colab Tesla T4. Fine-tuned T5-small for two epochs on 20000 articles in 1366.0 s. Used beam-4 and disallowed repeated trigrams.",
   "settings": [
     [
       "Attention GRU",
       "Embed / hidden / batch",
-      "40 / 48 / 24"
+      "128 / 192 / 48"
     ],
     [
       "Recurrent training",
       "AdamW / max epochs / selected epoch",
-      "0.001 / 3 / 3"
+      "0.001 / 10 / 7"
     ],
     [
       "T5-small",
       "Epochs / source / target cap",
-      "2 / 128 / 24"
+      "2 / 400 / 40"
     ]
   ],
   "results_headers": [
@@ -57,29 +57,29 @@
   "results": [
     [
       "Lead-1",
-      "16.96",
-      "1.73",
-      "12.73",
-      "23.18"
+      "15.66",
+      "1.42",
+      "11.49",
+      "22.71"
     ],
     [
       "Attention GRU",
-      "0.00",
-      "0.00",
-      "0.00",
-      "1.00"
+      "18.79",
+      "3.61",
+      "15.48",
+      "21.99"
     ],
     [
       "Fine-tuned T5-small",
-      "17.30",
-      "2.21",
-      "13.44",
-      "18.66"
+      "30.55",
+      "9.27",
+      "23.63",
+      "19.21"
     ]
   ],
-  "analysis": "The T5-small pilot improved ROUGE-L by 0.71 points over Lead-1. 83.8% of reference bigrams were absent from the corresponding articles, which limits extraction. The recurrent model cap truncated 90.4% of training inputs and could exclude later facts. Its mean one-token outputs often consisted only of punctuation in the examples, so output collapse was the larger issue than phrase repetition. Codex checked 20 fine-tuned T5 pilot outputs against their source articles. 2 contained an unsupported factual assertion. One moved a football result to after a future league split, and another attributed a player’s Bristol appearances to Bath. Omissions and unfinished phrases were recorded separately because they do not by themselves introduce a false fact.",
-  "conclusion": "The small fine-tuned T5 pilot slightly improved overlap over Lead-1. Longer context and a larger factuality audit would test whether this advantage persists.",
-  "limitations": "Local CPU pilot with reduced samples and context. T5 used 40 training articles and a frozen encoder. Audit results apply to the 20 reviewed pilot outputs.",
+  "analysis": "Lead-1 reached ROUGE-L 11.49, and the recurrent model reached 15.48. 83.3% of reference bigrams were absent from their articles, making exact extraction a weak match for many references. Truncation removed some context from 41.0% of training articles. The GRU repeated trigrams in 176 of 1000 outputs. A 400-token limit can hide facts later in the article. Under a strict source check, 18 of the first 20 T5 summaries contained an unsupported assertion. Examples included giving the wrong intent for a defence policy proposal and misstating a legal outcome. Omissions alone were not counted as unsupported.",
+  "conclusion": "T5-small improved ROUGE-L by 12.14 points over Lead-1, while the factuality audit exposed frequent attribution and detail errors. A larger audit would test whether those errors generalize.",
+  "limitations": "The 20-case factuality audit describes the first 20 outputs of the fixed test sample.",
   "references": [
     "Narayan, Cohen and Lapata, Don't Give Me the Details, Just the Summary! Topic-Aware Convolutional Neural Networks for Extreme Summarization, EMNLP 2018.",
     "XSum dataset card, https://huggingface.co/datasets/EdinburghNLP/xsum",
@@ -94,5 +94,6 @@
       "path": "figures/loss.png",
       "caption": "Train and validation cross-entropy."
     }
-  ]
+  ],
+  "execution": "Google Colab · Tesla T4"
 }
