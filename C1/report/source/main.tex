@@ -23,7 +23,7 @@ The model maps an English sentence to an Urdu token sequence. Corpus sacreBLEU a
 
 \section{Dataset Used}
 
-OPUS-100 English--Urdu consists of parallel text from OPUS sources. Empty and duplicate pairs, extreme length ratios, sequences over 30 tokens and targets without Urdu-script letters were removed from the training sample. The official held-out partition was retained for evaluation. The Hugging Face dataset card lists its licence as unknown.
+OPUS-100 English--Urdu consists of parallel text from OPUS sources. Empty and duplicate pairs, extreme length ratios, sequences over 30 tokens and targets without Urdu-script letters were removed from the training sample. The official test partition was retained. The official validation partition shared 42 distinct exact pairs with test. Duplicate or overlapping validation rows were removed and 182 independent pairs were taken from unused cleaned candidates to restore the validation size. The Hugging Face dataset card lists its licence as unknown.
 
 \section{Dataset Statistics}
 
@@ -62,7 +62,7 @@ Test OOV rate EN / UR & 3.7\% / 4.0\% \\
 
 \section{Methodology}
 
-Seed 42. Train-only capped word vocabularies make the unknown-word rate measurable. A GRU encoder and a teacher-forced GRU decoder learn Luong-style attention. AdamW uses gradient clipping and restores the minimum validation-loss checkpoint. Beam scores use length normalization. Training took 130.3 seconds on Tesla T4.
+Seed 42. Train-only capped word vocabularies make the unknown-word rate measurable. A GRU encoder and a teacher-forced GRU decoder learn Luong-style attention. AdamW uses gradient clipping and restores the minimum validation-loss checkpoint. Beam scores use length normalization. Training took 130.0 seconds on Tesla T4.
 
 \begin{center}
 \begin{minipage}{\columnwidth}
@@ -122,7 +122,7 @@ Some held-out examples have noisy or misaligned references, and sacreBLEU warned
 
 \section{Conclusion}
 
-Beam-4 modestly improved the attention GRU, while pretrained MarianMT kept a large advantage. Subword tokenization could reduce the GRU's unknown-token errors.
+Beam-4 improved the greedy GRU BLEU score, while pretrained MarianMT kept a large advantage. Subword tokenization could reduce the GRU's unknown-token errors.
 
 \section*{AI Use Disclosure}
 
