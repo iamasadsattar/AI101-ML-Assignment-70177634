@@ -15,7 +15,7 @@ AI-101 Introduction to Artificial Intelligence \quad Dr.\ Muhammad Awais\\
 
 \section{Introduction}
 
-Compared two frozen CNN encoders with a merge LSTM decoder. The highest corpus BLEU-4 was 11.66 with ResNet-50 beam 5.
+Compared two frozen CNN encoders with a merge LSTM decoder. The highest corpus BLEU-4 was 20.94 with ResNet-50 beam 5.
 
 \section{Problem Statement}
 
@@ -23,7 +23,7 @@ Generate an English word sequence describing one photograph. Evaluate corpus BLE
 
 \section{Dataset Used}
 
-Used Flickr8k mirror jxie/flickr8k, Parquet tables. Flickr8k pairs everyday photos with descriptions. The split is by image, with all five captions in the same partition. Captions are lowercased, stripped of punctuation and wrapped in start/end tokens. The pilot uses the public mirror; the full-run configuration uses the Kaggle Flickr8k archive.
+Used Kaggle Flickr8k, adityajn105/flickr8k (listing licence CC0). Flickr8k pairs everyday photos with descriptions. The split is by image, with all five captions in the same partition. Captions are lowercased, stripped of punctuation and wrapped in start/end tokens.
 
 \section{Dataset Statistics}
 
@@ -35,10 +35,10 @@ Used Flickr8k mirror jxie/flickr8k, Parquet tables. Flickr8k pairs everyday phot
 \toprule
 Property & Value \\
 \midrule
-Image train / validation / test & 300 / 50 / 100 \\
+Image train / validation / test & 6000 / 1000 / 1091 \\
 References per image & 5 \\
-Training vocabulary before / after min count & 1678 / 436 \\
-Caption tokens mean / median & 11.0 / 11.0 \\
+Training vocabulary before / after min count & 7482 / 2566 \\
+Caption tokens mean / median & 10.8 / 10.0 \\
 \bottomrule
 \end{tabularx}
 \endgroup
@@ -55,7 +55,7 @@ Caption tokens mean / median & 11.0 / 11.0 \\
 
 \section{Methodology}
 
-Seed 42. Extracted and cached features from frozen ImageNet-pretrained ResNet-50 and EfficientNet-B0 encoders. Merged a dense image representation with an LSTM caption-prefix state. Used teacher forcing, AdamW at 0.001 and validation loss for checkpoint selection. Decoding disallows unknown placeholders and requires a minimum of three words. Decoder training on cpu: ResNet-50 14.8 s, EfficientNet-B0 18.6 s.
+Seed 42. Extracted and cached features from frozen ImageNet-pretrained ResNet-50 and EfficientNet-B0 encoders. Merged a dense image representation with an LSTM caption-prefix state. Used teacher forcing, AdamW at 0.001 and validation loss for checkpoint selection. Decoding disallows unknown placeholders and requires a minimum of three words. Decoder training on cuda: ResNet-50 26.2 s, EfficientNet-B0 22.8 s.
 
 \begin{center}
 \begin{minipage}{\columnwidth}
@@ -65,8 +65,8 @@ Seed 42. Extracted and cached features from frozen ImageNet-pretrained ResNet-50
 \toprule
 Model & Search or design & Selected \\
 \midrule
-ResNet-50 & Frozen CNN / max and chosen epochs & 30 / 13 \\
-EfficientNet-B0 & Frozen CNN / max and chosen epochs & 30 / 15 \\
+ResNet-50 & Frozen CNN / max and chosen epochs & 15 / 5 \\
+EfficientNet-B0 & Frozen CNN / max and chosen epochs & 15 / 4 \\
 \bottomrule
 \end{tabularx}
 \endgroup
@@ -83,12 +83,12 @@ EfficientNet-B0 & Frozen CNN / max and chosen epochs & 30 / 15 \\
 \toprule
 Decoder & B-1 & B-2 & B-3 & B-4 & Words \\
 \midrule
-ResNet-50 greedy & 47.95 & 29.81 & 16.07 & 8.44 & 81 \\
-ResNet-50 beam 3 & 48.58 & 30.28 & 17.69 & 10.32 & 76 \\
-ResNet-50 beam 5 & 50.90 & 32.50 & 19.47 & 11.66 & 76 \\
-EfficientNet-B0 greedy & 41.74 & 25.69 & 14.09 & 7.60 & 77 \\
-EfficientNet-B0 beam 3 & 43.17 & 26.47 & 15.48 & 8.92 & 80 \\
-EfficientNet-B0 beam 5 & 45.28 & 28.44 & 16.66 & 9.68 & 79 \\
+ResNet-50 greedy & 58.00 & 40.51 & 27.17 & 18.27 & 478 \\
+ResNet-50 beam 3 & 61.24 & 43.40 & 29.61 & 20.18 & 416 \\
+ResNet-50 beam 5 & 62.38 & 44.37 & 30.61 & 20.94 & 410 \\
+EfficientNet-B0 greedy & 56.43 & 38.31 & 24.88 & 16.10 & 460 \\
+EfficientNet-B0 beam 3 & 59.36 & 40.88 & 27.28 & 18.15 & 416 \\
+EfficientNet-B0 beam 5 & 60.46 & 41.90 & 28.03 & 18.57 & 412 \\
 \bottomrule
 \end{tabularx}
 \endgroup
@@ -98,7 +98,7 @@ EfficientNet-B0 beam 5 & 45.28 & 28.44 & 16.66 & 9.68 & 79 \\
 \begin{center}
 \begin{minipage}{\columnwidth}
 \centering
-\includegraphics[width=\columnwidth,height=59mm,keepaspectratio]{figure-2.png}
+\includegraphics[width=\columnwidth,height=59mm,keepaspectratio]{figure-2.jpg}
 \captionof{figure}{Three high-overlap and three low-overlap outputs.}
 \end{minipage}
 \end{center}
@@ -107,21 +107,19 @@ EfficientNet-B0 beam 5 & 45.28 & 28.44 & 16.66 & 9.68 & 79 \\
 \begin{minipage}{\columnwidth}
 \centering
 \includegraphics[width=\columnwidth,height=36mm,keepaspectratio]{figure-3.png}
-\captionof{figure}{Training and validation loss for the two caption decoders.}
+\captionof{figure}{Training and validation loss for both caption decoders.}
 \end{minipage}
 \end{center}
 
-ResNet-50: beam-3 and beam-5 changed BLEU-4 by +1.89 and +3.22. Distinct-word counts were 81, 76 and 76 in greedy, beam-3 and beam-5. EfficientNet-B0: beam-3 and beam-5 changed BLEU-4 by +1.33 and +2.08. Distinct-word counts were 77, 80 and 79 in greedy, beam-3 and beam-5. The learner can reuse frequent subject and action phrases because these achieve high token probability. The qualitative panel contrasts high- and low-overlap captions. The low-overlap captions doubled the dog count in the Frisbee photo, missed the corn-eating activity and repeated a colour phrase, and misidentified the foreground dancers in the street scene.
-
-Reduced CPU pilot using 300 / 50 / 100 images and 112-pixel model crops. The held-out mirror block is disjoint from the initial debugging pilot and does not cover the required full-size split.
+ResNet-50: beam-3 and beam-5 changed BLEU-4 by +1.91 and +2.67. Distinct-word counts were 478, 416 and 410 in greedy, beam-3 and beam-5. EfficientNet-B0: beam-3 and beam-5 changed BLEU-4 by +2.05 and +2.46. Distinct-word counts were 460, 416 and 412 in greedy, beam-3 and beam-5. The learner can reuse frequent subject and action phrases because these achieve high token probability. The qualitative panel contrasts high- and low-overlap captions. Generic captions scored well on common dog scenes. In the low-overlap examples, the model missed a dog jumping over another dog, repeated a clothing phrase while missing the upside-down pose, and described one person standing where the references describe a band playing.
 
 \section{Conclusion}
 
-Beam-5 improved BLEU-4 on both backbones in the pilot, while the outputs still showed errors in object count and action. The same comparison is configured for the full dataset.
+Beam-5 improved BLEU-4 for both backbones and reduced the number of distinct generated words relative to greedy decoding. Errors in action and scene detail remained even when captions were fluent.
 
 \section*{AI Use Disclosure}
 
-OpenAI Codex generated the experiment code, ran the experiments locally, and drafted this report from the saved outputs.
+OpenAI Codex generated the experiment code, ran it on Google Colab · Tesla T4, checked the saved results, and drafted this report.
 
 \section*{References}
 
