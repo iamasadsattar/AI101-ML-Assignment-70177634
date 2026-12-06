@@ -2,7 +2,7 @@
   "title": "English-to-Urdu Neural Machine Translation",
   "introduction": "Trained a word-level attention GRU on 50,000 cleaned English–Urdu pairs. Beam-4 reached 4.58 BLEU, compared with 26.71 for MarianMT on 2,000 held-out pairs.",
   "problem": "The model maps an English sentence to an Urdu token sequence. Corpus sacreBLEU assesses n-gram overlap and chrF measures character overlap.",
-  "dataset": "OPUS-100 English–Urdu consists of parallel text from OPUS sources. Empty and duplicate pairs, extreme length ratios, sequences over 30 tokens and targets without Urdu-script letters were removed from the training sample. The official held-out partition was retained for evaluation. The Hugging Face dataset card lists its licence as unknown.",
+  "dataset": "OPUS-100 English–Urdu consists of parallel text from OPUS sources. Empty and duplicate pairs, extreme length ratios, sequences over 30 tokens and targets without Urdu-script letters were removed from the training sample. The official test partition was retained. The official validation partition shared 42 distinct exact pairs with test. Duplicate or overlapping validation rows were removed and 182 independent pairs were taken from unused cleaned candidates to restore the validation size. The Hugging Face dataset card lists its licence as unknown.",
   "statistics": [
     [
       "Sampled raw training pairs",
@@ -49,7 +49,7 @@
       "3.7% / 4.0%"
     ]
   ],
-  "methodology": "Seed 42. Train-only capped word vocabularies make the unknown-word rate measurable. A GRU encoder and a teacher-forced GRU decoder learn Luong-style attention. AdamW uses gradient clipping and restores the minimum validation-loss checkpoint. Beam scores use length normalization. Training took 130.3 seconds on Tesla T4.",
+  "methodology": "Seed 42. Train-only capped word vocabularies make the unknown-word rate measurable. A GRU encoder and a teacher-forced GRU decoder learn Luong-style attention. AdamW uses gradient clipping and restores the minimum validation-loss checkpoint. Beam scores use length normalization. Training took 130.0 seconds on Tesla T4.",
   "settings": [
     [
       "Attention GRU",
@@ -90,7 +90,7 @@
     ]
   ],
   "analysis": "Beam-4 changed BLEU by +0.39 and chrF by +0.30. 463 beam outputs contained <unk>, 695 repeated at least one bigram, and 0 were empty. These automatic flags identify surface errors. They do not measure mistranslation or word-order errors. MarianMT changed BLEU by +22.13 compared with the custom beam decoder. It was trained on OPUS sources, so shared material is a potential confound that these runs did not quantify.",
-  "conclusion": "Beam-4 modestly improved the attention GRU, while pretrained MarianMT kept a large advantage. Subword tokenization could reduce the GRU’s unknown-token errors.",
+  "conclusion": "Beam-4 improved the greedy GRU BLEU score, while pretrained MarianMT kept a large advantage. Subword tokenization could reduce the GRU’s unknown-token errors.",
   "limitations": "Some held-out examples have noisy or misaligned references, and sacreBLEU warned about reference punctuation spacing. Scores use the same held-out references and international tokenizer for all three comparisons.",
   "references": [
     "Zhang et al., Improving Massively Multilingual Neural Machine Translation and Zero-Shot Translation, ACL 2020.",
